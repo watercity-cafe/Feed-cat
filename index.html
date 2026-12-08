@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>云养猫 · 专属投喂站</title>
+  <style>
+    :root {
+      --bg-color: #FFF8F0;
+      --card-bg: #FFFFFF;
+      --text-main: #4A3B32;
+      --text-sub: #8C7A6B;
+      --accent: #FF8C69;
+      --accent-soft: #FFE5DC;
+      --bar-bg: #EFE6DD;
+      --shadow: 0 10px 30px rgba(74, 59, 50, 0.08);
+    }
+
+    body.night-mode {
+      --bg-color: #1E1B24;
+      --card-bg: #2A2633;
+      --text-main: #F3E9DC;
+      --text-sub: #A99EB8;
+      --accent: #FFB36B;
+      --accent-soft: #3D354B;
+      --bar-bg: #3A3447;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      overflow: hidden;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    /* 顶部状态栏 */
+    .header {
+      width: 100%;
+      max-width: 480px;
+      padding: 16px 20px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .global-counter {
+      background: var(--card-bg);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4CD964;
+      animation: pulse 1.5s infinite;
+    }
+
+    .sound-btn {
+      background: var(--card-bg);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 16px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 饱食度进度条 */
+    .status-card {
+      background: var(--card-bg);
+      padding: 12px 16px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .status-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bar-bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 15%;
+      background: linear-gradient(90deg, #FFB36B, #FF7A59);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 中央猫咪舞台 */
+    .stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .speech-bubble {
+      background: var(--card-bg);
+      color: var(--text-main);
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 15px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      position: relative;
+      max-width: 82%;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 8px 8px 0;
+      border-style: solid;
+      border-color: var(--card-bg) transparent transparent;
+    }
+
+    .cat-wrapper {
+      position: relative;
+      width: 260px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cat-wrapper.bounce {
+      transform: scale(1.08, 0.92);
+    }
+
+    .cat-wrapper.stuffed {
+      transform: scale(1.18, 0.78) translateY(22px);
+    }
+
+    .cat-wrapper.annoyed {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    /* 漂浮特效（爱心/音符/猫粮） */
+    .floating-item {
+      position: fixed;
+      pointer-events: none;
+      font-size: 24px;
+      z-index: 50;
+      animation: floatUp 0.9s ease-out forwards;
+    }
+
+    /* 底部食物栏 */
+    .dock {
+      width: 100%;
+      max-width: 480px;
+      padding: 12px 16px 26px;
+      z-index: 20;
+    }
+
+    .dock-hint {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .food-item {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--shadow);
+      cursor: grab;
+      touch-action: none;
+      transition: transform 0.15s ease;
+    }
+
+    .food-item:active {
+      transform: scale(0.92);
+    }
+
+    .food-emoji {
+      font-size: 28px;
+      line-height: 1.1;
+    }
+
+    .food-name {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .food-val {
+      font-size: 10px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* 拖拽中的跟随图标 */
+    .drag-proxy {
+      position: fixed;
+      font-size: 42px;
+      pointer-events: none;
+      z-index: 999;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.2));
+      display: none;
+    }
+
+    /* 彩蛋证书弹窗 */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .cert-card {
+      background: #FFFDF9;
+      color: #4A3B32;
+      width: 100%;
+      max-width: 340px;
+      border-radius: 24px;
+      padding: 24px 20px;
+      text-align: center;
+      border: 3px dashed #FFB36B;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cert-badge {
+      font-size: 48px;
+      margin-bottom: 8px;
+    }
+
+    .cert-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 4px 0 8px;
+      color: #FF7A59;
+    }
+
+    .cert-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #6E5D52;
+      margin-bottom: 16px;
+    }
+
+    .cert-no {
+      display: inline-block;
+      background: #FFE5DC;
+      color: #D95338;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .cert-btn {
+      background: linear-gradient(90deg, #FFB36B, #FF7A59);
+      color: #fff;
+      border: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -70px) scale(1.3); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+      75% { transform: rotate(-4deg); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.75); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部计数器与饱食度 -->
+  <div class="header">
+    <div class="top-row">
+      <div class="global-counter">
+        <span class="dot"></span>
+        <span>今日全网已投喂 <strong id="globalCount">142,869</strong> 份</span>
+      </div>
+      <button class="sound-btn" id="soundToggle" title="音效开关">🔊</button>
+    </div>
+
+    <div class="status-card">
+      <div class="status-header">
+        <span id="stateLabel">状态：委屈巴巴（饿扁了）</span>
+        <span>饱食度 <strong id="hungerText">15</strong>/100</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 中央猫咪舞台 -->
+  <div class="stage">
+    <div class="speech-bubble" id="speechBubble">咪…肚子咕咕叫了，能喂我一点吗？</div>
+
+    <div class="cat-wrapper" id="catBox">
+      <!-- 纯矢量可交互猫咪 SVG -->
+      <svg id="catSvg" viewBox="0 0 260 240" width="260" height="240">
+        <!-- 尾巴 -->
+        <path id="catTail" d="M 195 175 Q 240 155 230 115" fill="none" stroke="#F4A261" stroke-width="16" stroke-linecap="round" />
+        
+        <!-- 身体 -->
+        <ellipse cx="130" cy="175" rx="72" ry="52" fill="#FFD194" />
+        <ellipse cx="130" cy="182" rx="46" ry="34" fill="#FFFDF9" />
+
+        <!-- 左耳 -->
+        <polygon points="64,95 52,36 104,68" fill="#FFD194" stroke="#FFD194" stroke-width="6" stroke-linejoin="round" />
+        <polygon points="68,88 60,48 95,70" fill="#FF9E9E" />
+        <!-- 右耳 -->
+        <polygon points="196,95 208,36 156,68" fill="#FFD194" stroke="#FFD194" stroke-width="6" stroke-linejoin="round" />
+        <polygon points="192,88 200,48 165,70" fill="#FF9E9E" />
+
+        <!-- 头部 -->
+        <ellipse cx="130" cy="112" rx="76" ry="62" fill="#FFD194" />
+        
+        <!-- 额头三道虎斑 -->
+        <rect x="126" y="54" width="8" height="16" rx="4" fill="#E08E45" />
+        <rect x="112" y="58" width="7" height="12" rx="3.5" fill="#E08E45" />
+        <rect x="141" y="58" width="7" height="12" rx="3.5" fill="#E08E45" />
+
+        <!-- 深夜睡帽（默认隐藏，夜间模式显示） -->
+        <g id="nightCap" style="display:none;">
+          <path d="M 88 62 Q 130 10 185 52 L 172 68 Q 130 48 92 68 Z" fill="#6C63FF" />
+          <circle cx="188" cy="52" r="10" fill="#FFFDF9" />
+        </g>
+
+        <!-- 腮红 -->
+        <ellipse id="blushLeft" cx="82" cy="126" rx="13" ry="7" fill="#FF8FA3" opacity="0.45" />
+        <ellipse id="blushRight" cx="178" cy="126" rx="13" ry="7" fill="#FF8FA3" opacity="0.45" />
+
+        <!-- 眼睛组：正常睁眼（带瞳孔跟随） -->
+        <g id="eyesNormal">
+          <circle cx="96" cy="108" r="14" fill="#3B2F2F" />
+          <circle id="pupilL" cx="99" cy="104" r="5" fill="#FFFFFF" />
+          <circle cx="164" cy="108" r="14" fill="#3B2F2F" />
+          <circle id="pupilR" cx="167" cy="104" r="5" fill="#FFFFFF" />
+          <!-- 饥饿眼泪 -->
+          <path id="tearLeft" d="M 82 118 Q 76 130 82 134 Q 88 130 82 118 Z" fill="#72EFDD" />
+          <path id="tearRight" d="M 178 118 Q 172 130 178 134 Q 184 130 178 118 Z" fill="#72EFDD" />
+        </g>
+
+        <!-- 眼睛组：开心/吃饱眯眼 -->
+        <g id="eyesHappy" style="display:none;">
+          <path d="M 82 110 Q 96 94 110 110" fill="none" stroke="#3B2F2F" stroke-width="5" stroke-linecap="round" />
+          <path d="M 150 110 Q 164 94 178 110" fill="none" stroke="#3B2F2F" stroke-width="5" stroke-linecap="round" />
+        </g>
+
+        <!-- 眼睛组：暴食嫌弃眼 -->
+        <g id="eyesAnnoyed" style="display:none;">
+          <line x1="84" y1="102" x2="108" y2="112" stroke="#3B2F2F" stroke-width="5" stroke-linecap="round" />
+          <line x1="176" y1="102" x2="152" y2="112" stroke="#3B2F2F" stroke-width="5" stroke-linecap="round" />
+        </g>
+
+        <!-- 鼻子 -->
+        <polygon points="124,122 136,122 130,129" fill="#FF758F" />
+
+        <!-- 嘴巴：常规猫嘴 -->
+        <g id="mouthNormal">
+          <path d="M 116 133 Q 123 140 130 131 Q 137 140 144 133" fill="none" stroke="#3B2F2F" stroke-width="3.5" stroke-linecap="round" />
+        </g>
+
+        <!-- 嘴巴：张嘴干饭 -->
+        <g id="mouthEating" style="display:none;">
+          <ellipse cx="130" cy="138" rx="12" ry="10" fill="#FF6B6B" stroke="#3B2F2F" stroke-width="3" />
+          <path d="M 122 142 Q 130 136 138 142" fill="#FF9E9E" />
+        </g>
+
+        <!-- 胡须 -->
+        <line x1="42" y1="116" x2="68" y2="120" stroke="#8C7A6B" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="40" y1="128" x2="68" y2="128" stroke="#8C7A6B" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="218" y1="116" x2="192" y2="120" stroke="#8C7A6B" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="220" y1="128" x2="192" y2="128" stroke="#8C7A6B" stroke-width="2.5" stroke-linecap="round" />
+
+        <!-- 小爪子 -->
+        <ellipse cx="96" cy="212" rx="18" ry="12" fill="#FFFDF9" stroke="#E6CCB2" stroke-width="2" />
+        <ellipse cx="164" cy="212" rx="18" ry="12" fill="#FFFDF9" stroke="#E6CCB2" stroke-width="2" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- 底部食物投喂栏 -->
+  <div class="dock">
+    <div class="dock-hint">👆 点击食物直接投喂，或按住拖到猫咪嘴边 · 点击猫头可摸摸</div>
+    <div class="food-grid">
+      <div class="food-item" data-emoji="🥣" data-name="营养猫粮" data-val="12">
+        <span class="food-emoji">🥣</span>
+        <span class="food-name">营养猫粮</span>
+        <span class="food-val">+12 饱食</span>
+      </div>
+      <div class="food-item" data-emoji="🍗" data-name="鸡肉冻干" data-val="18">
+        <span class="food-emoji">🍗</span>
+        <span class="food-name">鸡肉冻干</span>
+        <span class="food-val">+18 饱食</span>
+      </div>
+      <div class="food-item" data-emoji="🥢" data-name="肉泥猫条" data-val="25">
+        <span class="food-emoji">🥢</span>
+        <span class="food-name">肉泥猫条</span>
+        <span class="food-val">+25 饱食</span>
+      </div>
+      <div class="food-item" data-emoji="🐟" data-name="黄金小鱼干" data-val="35">
+        <span class="food-emoji">🐟</span>
+        <span class="food-name">小鱼干</span>
+        <span class="food-val">+35 饱食</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 拖拽时的浮动图标 -->
+  <div class="drag-proxy" id="dragProxy">🐟</div>
+
+  <!-- 彩蛋证书弹窗 -->
+  <div class="modal-mask" id="certModal">
+    <div class="cert-card">
+      <div class="cert-badge" id="giftEmoji">🌼</div>
+      <div class="cert-title">触发稀有事件 · 猫咪回礼！</div>
+      <div class="cert-desc" id="giftText">猫咪叼来了一朵小黄花放在你手心，并认证你为它的专属铲屎官！</div>
+      <div class="cert-no" id="certNumber">荣誉编号：NO.089421</div>
+      <button class="cert-btn" id="closeModalBtn">开心收下（截图留念）</button>
+    </div>
+  </div>
+
+  <script>
+    // ====== 1. 状态变量 ======
+    let hunger = 15;
+    let feedCount = 0;
+    let overfeedCount = 0;
+    let soundEnabled = true;
+    let globalFeeds = 142869;
+    let isNight = false;
+
+    const catBox = document.getElementById("catBox");
+    const speechBubble = document.getElementById("speechBubble");
+    const stateLabel = document.getElementById("stateLabel");
+    const hungerText = document.getElementById("hungerText");
+    const progressFill = document.getElementById("progressFill");
+    const globalCountEl = document.getElementById("globalCount");
+
+    // 眼睛和嘴巴元素
+    const eyesNormal = document.getElementById("eyesNormal");
+    const eyesHappy = document.getElementById("eyesHappy");
+    const eyesAnnoyed = document.getElementById("eyesAnnoyed");
+    const tearLeft = document.getElementById("tearLeft");
+    const tearRight = document.getElementById("tearRight");
+    const mouthNormal = document.getElementById("mouthNormal");
+    const mouthEating = document.getElementById("mouthEating");
+    const pupilL = document.getElementById("pupilL");
+    const pupilR = document.getElementById("pupilR");
+
+    // ====== 2. 深夜模式检测 (23:00 - 05:00) ======
+    function checkNightMode() {
+      const hour = new Date().getHours();
+      if (hour >= 23 || hour < 5) {
+        isNight = true;
+        document.body.classList.add("night-mode");
+        document.getElementById("nightCap").style.display = "block";
+        speechBubble.textContent = "哈欠~ 这么晚还没睡呀？陪我吃点夜宵就去休息吧…";
+      }
+    }
+    checkNightMode();
+
+    // ====== 3. 纯代码 Web Audio 音效合成（零外部文件） ======
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === "eat") {
+        // 清脆咀嚼音
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.exponentialRampToValueAtTime(580, now + 0.08);
+        gain.gain.setValueAtTime(0.25, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      } else if (type === "meow") {
+        // 软萌喵叫
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(780, now + 0.15);
+        osc.frequency.exponentialRampToValueAtTime(440, now + 0.42);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+        osc.start(now);
+        osc.stop(now + 0.45);
+      } else if (type === "slap") {
+        // 暴食拍飞音效
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(70, now + 0.18);
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+        osc.start(now);
+        osc.stop(now + 0.2);
+      }
+    }
+
+    document.getElementById("soundToggle").addEventListener("click", (e) => {
+      soundEnabled = !soundEnabled;
+      e.currentTarget.textContent = soundEnabled ? "🔊" : "🔇";
+    });
+
+    // ====== 4. 漂浮特效生成 ======
+    function spawnFloat(emoji, x, y) {
+      const el = document.createElement("div");
+      el.className = "floating-item";
+      el.textContent = emoji;
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 900);
+    }
+
+    // ====== 5. 状态刷新逻辑 ======
+    function updateCatVisuals(customMsg) {
+      hungerText.textContent = hunger;
+      progressFill.style.width = hunger + "%";
+
+      // 眼泪仅在饥饿 <= 20 时显示
+      const showTear = hunger <= 20 ? "block" : "none";
+      tearLeft.style.display = showTear;
+      tearRight.style.display = showTear;
+
+      catBox.classList.remove("stuffed", "annoyed");
+      eyesNormal.style.display = "none";
+      eyesHappy.style.display = "none";
+      eyesAnnoyed.style.display = "none";
+
+      if (overfeedCount >= 5) {
+        stateLabel.textContent = "状态：生无可恋（被你喂怕了）";
+        eyesAnnoyed.style.display = "block";
+        catBox.classList.add("stuffed", "annoyed");
+        speechBubble.textContent = customMsg || "一爪子拍飞！都说了塞不下啦，你是魔鬼吗？！";
+      } else if (hunger >= 100) {
+        stateLabel.textContent = "状态：吃撑瘫倒（液化成猫饼）";
+        eyesHappy.style.display = "block";
+        catBox.classList.add("stuffed");
+        speechBubble.textContent = customMsg || (isNight ? "嗝~ 吃饱啦，你也快去盖好被子睡觉吧晚安~" : "嗝~ 肚皮要炸开啦，变成一张猫饼…");
+      } else if (hunger > 60) {
+        stateLabel.textContent = "状态：心满意足（呼噜呼噜）";
+        eyesHappy.style.display = "block";
+        speechBubble.textContent = customMsg || "喵呜~ 太幸福啦，最喜欢你了！";
+      } else if (hunger > 20) {
+        stateLabel.textContent = "状态：认真干饭（尾巴摇摆）";
+        eyesNormal.style.display = "block";
+        speechBubble.textContent = customMsg || "吧唧吧唧…真香！还有吗？";
+      } else {
+        stateLabel.textContent = "状态：委屈巴巴（饿扁了）";
+        eyesNormal.style.display = "block";
+        speechBubble.textContent = customMsg || "咪…好饿呀，眼睛都要冒星星了…";
+      }
+    }
+
+    // ====== 6. 投喂核心动作 ======
+    function feedCat(emoji, name, val) {
+      feedCount++;
+      globalFeeds++;
+      globalCountEl.textContent = globalFeeds.toLocaleString();
+
+      const rect = catBox.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      // 彩蛋 A：已满 100 后继续强行投喂
+      if (hunger >= 100) {
+        overfeedCount++;
+        if (overfeedCount >= 5) {
+          playSound("slap");
+          spawnFloat("💢", centerX, centerY - 20);
+          spawnFloat(emoji, centerX + 60, centerY - 40);
+          updateCatVisuals(`一爪子拍飞了【${name}】！再喂我要报警了喵！`);
+          return;
+        } else {
+          playSound("meow");
+          spawnFloat("💦", centerX, centerY - 20);
+          updateCatVisuals(`真的吃不下【${name}】啦…（强行投喂 ${overfeedCount}/5）`);
+          return;
+        }
+      }
+
+      // 正常进食
+      hunger = Math.min(100, hunger + Number(val));
+      playSound("eat");
+      spawnFloat(emoji, centerX, centerY);
+      spawnFloat("❤️", centerX + (Math.random() * 60 - 30), centerY - 30);
+
+      // 张嘴咀嚼动画
+      mouthNormal.style.display = "none";
+      mouthEating.style.display = "block";
+      catBox.classList.add("bounce");
+
+      setTimeout(() => {
+        mouthEating.style.display = "none";
+        mouthNormal.style.display = "block";
+        catBox.classList.remove("bounce");
+      }, 280);
+
+      updateCatVisuals(`啊呜！吃掉了美味的【${name}】~`);
+
+      // 彩蛋 B：每投喂 8 次触发一次猫咪回礼证书
+      if (feedCount % 8 === 0) {
+        setTimeout(triggerGiftModal, 450);
+      }
+    }
+
+    // 彩蛋弹窗逻辑
+    const gifts = [
+      { emoji: "🌼", text: "猫咪偷偷跑去花园，叼来一朵小黄花放在你手心！" },
+      { emoji: "🍀", text: "猫咪送你一片四叶草，祝你今天好运爆棚！" },
+      { emoji: "🧶", text: "猫咪把最心爱的毛线球推到了你的脚边！" },
+      { emoji: "🐟", text: "猫咪省下了半条小鱼干，决定分你一半！" }
+    ];
+
+    function triggerGiftModal() {
+      const g = gifts[Math.floor(Math.random() * gifts.length)];
+      const randNo = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById("giftEmoji").textContent = g.emoji;
+      document.getElementById("giftText").textContent = g.text;
+      document.getElementById("certNumber").textContent = `全网认证铲屎官编号：NO.${randNo}`;
+      document.getElementById("certModal").style.display = "flex";
+      playSound("meow");
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("certModal").style.display = "none";
+    });
+
+    // ====== 7. 摸猫互动（点击猫咪） ======
+    catBox.addEventListener("click", (e) => {
+      playSound("meow");
+      catBox.classList.add("bounce");
+      setTimeout(() => catBox.classList.remove("bounce"), 220);
+      spawnFloat("💕", e.clientX, e.clientY - 20);
+      if (overfeedCount < 5) {
+        speechBubble.textContent = "呼噜呼噜~ 摸头好舒服呀~";
+      }
+    });
+
+    // ====== 8. 触屏拖拽与点击投喂 + 视线追踪 ======
+    const dragProxy = document.getElementById("dragProxy");
+    let draggingFood = null;
+    let startX = 0, startY = 0;
+
+    function lookAtPoint(clientX, clientY) {
+      const rect = catBox.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = Math.max(-5, Math.min(5, (clientX - cx) / 35));
+      const dy = Math.max(-5, Math.min(5, (clientY - cy) / 35));
+      pupilL.setAttribute("cx", 96 + dx);
+      pupilL.setAttribute("cy", 108 + dy);
+      pupilR.setAttribute("cx", 164 + dx);
+      pupilR.setAttribute("cy", 108 + dy);
+    }
+
+    function resetLook() {
+      pupilL.setAttribute("cx", 99);
+      pupilL.setAttribute("cy", 104);
+      pupilR.setAttribute("cx", 167);
+      pupilR.setAttribute("cy", 104);
+    }
+
+    document.querySelectorAll(".food-item").forEach((item) => {
+      // 触摸/鼠标按下
+      const onStart = (clientX, clientY) => {
+        draggingFood = {
+          emoji: item.dataset.emoji,
+          name: item.dataset.name,
+          val: item.dataset.val
+        };
+        startX = clientX;
+        startY = clientY;
+        dragProxy.textContent = draggingFood.emoji;
+        dragProxy.style.left = clientX + "px";
+        dragProxy.style.top = clientY + "px";
+        dragProxy.style.display = "block";
+      };
+
+      item.addEventListener("touchstart", (e) => {
+        const t = e.touches[0];
+        onStart(t.clientX, t.clientY);
+      }, { passive: true });
+
+      item.addEventListener("mousedown", (e) => {
+        onStart(e.clientX, e.clientY);
+      });
+    });
+
+    const onMove = (clientX, clientY) => {
+      if (!draggingFood) return;
+      dragProxy.style.left = clientX + "px";
+      dragProxy.style.top = clientY + "px";
+      lookAtPoint(clientX, clientY);
+    };
+
+    const onEnd = (clientX, clientY) => {
+      if (!draggingFood) return;
+      dragProxy.style.display = "none";
+      resetLook();
+
+      const distMoved = Math.hypot(clientX - startX, clientY - startY);
+      const catRect = catBox.getBoundingClientRect();
+      const isOverCat =
+        clientX >= catRect.left - 20 &&
+        clientX <= catRect.right + 20 &&
+        clientY >= catRect.top - 20 &&
+        clientY <= catRect.bottom + 20;
+
+      // 无论是拖到猫咪身上，还是原地轻点（移动距离 < 15px），都触发投喂
+      if (isOverCat || distMoved < 15) {
+        feedCat(draggingFood.emoji, draggingFood.name, draggingFood.val);
+      }
+      draggingFood = null;
+    };
+
+    window.addEventListener("touchmove", (e) => {
+      if (!draggingFood) return;
+      const t = e.touches[0];
+      onMove(t.clientX, t.clientY);
+    }, { passive: true });
+
+    window.addEventListener("touchend", (e) => {
+      if (!draggingFood) return;
+      const t = e.changedTouches[0];
+      onEnd(t.clientX, t.clientY);
+    });
+
+    window.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
+    window.addEventListener("mouseup", (e) => onEnd(e.clientX, e.clientY));
+
+    // ====== 9. 全网投喂数心跳模拟 + 饥饿值随时间缓慢下降 ======
+    setInterval(() => {
+      globalFeeds += Math.floor(Math.random() * 4) + 1;
+      globalCountEl.textContent = globalFeeds.toLocaleString();
+    }, 2800);
+
+    setInterval(() => {
+      if (hunger > 10 && overfeedCount < 5) {
+        hunger -= 1;
+        updateCatVisuals();
+      }
+    }, 8000);
+  </script>
+</body>
+</html>
