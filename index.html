@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Feed & Pat: 30 Realistic Kittens</title>
+  <style>
+    :root {
+      --bg: #F5EFE7;
+      --card: #FFFFFF;
+      --text: #352922;
+      --sub: #7C6E63;
+      --accent: #E27852;
+      --accent-soft: #FCECE5;
+      --border: #E6DDD3;
+      --green: #3C9962;
+      --shadow: 0 8px 24px rgba(53, 41, 34, 0.08);
+    }
+
+    body.night-mode {
+      --bg: #171620;
+      --card: #22202E;
+      --text: #F5EFE6;
+      --sub: #A79EB5;
+      --accent: #F29368;
+      --accent-soft: #363046;
+      --border: #373347;
+      --green: #61C086;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      padding: 12px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .subtitle {
+      font-size: 11.5px;
+      color: var(--sub);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    /* Routine & Specs Card */
+    .routine-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 11px 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .kitty-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .kitty-title {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .meal-pills {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .meal-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--sub);
+    }
+
+    .meal-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .meal-pill.done {
+      background: #E4F5EC;
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .trait-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--sub);
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      margin-bottom: 7px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--sub);
+      font-weight: 500;
+    }
+
+    .step-item.active {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .step-item.done {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .status-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 11px;
+      color: var(--sub);
+      font-weight: 600;
+    }
+
+    /* Touch Zone Bar */
+    .zone-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .zone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 6px;
+    }
+
+    .zone-sfx-tag {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .zone-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .zone-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 6px 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.1s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .zone-btn:active {
+      transform: scale(0.94);
+    }
+
+    .zone-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Realistic Kitten Room Stage */
+    .stage-card {
+      position: relative;
+      width: 100%;
+      height: 345px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      touch-action: none;
+      background: #D7CBB8;
+    }
+
+    #kittenCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hud-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .speech-bubble {
+      background: rgba(255, 253, 249, 0.93);
+      color: #352922;
+      padding: 7px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      max-width: 72%;
+      line-height: 1.3;
+    }
+
+    .hud-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+
+    .chew-badge {
+      background: rgba(45, 34, 27, 0.85);
+      color: #FFFDF9;
+      padding: 5px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .meow-test-btn {
+      pointer-events: auto;
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid rgba(53, 41, 34, 0.15);
+      color: #352922;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .stage-banner {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      background: rgba(38, 29, 23, 0.84);
+      color: #FFFDF9;
+      backdrop-filter: blur(4px);
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    /* Feeding Dock */
+    .feed-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .bite-tracker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .bite-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .bite-dot {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--sub);
+    }
+
+    .bite-dot.eaten {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .treat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .treat-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .treat-btn:active {
+      transform: scale(0.93);
+    }
+
+    .treat-btn.ready {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .treat-btn.locked {
+      opacity: 0.52;
+    }
+
+    .treat-emoji {
+      font-size: 22px;
+    }
+
+    .treat-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .treat-sub {
+      font-size: 10px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .helper-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--sub);
+      margin-top: 7px;
+      font-weight: 600;
+    }
+
+    /* 30-Day Kitten Calendar */
+    .calendar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .calendar-header h2 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .calendar-header span {
+      font-size: 11px;
+      color: var(--sub);
+      font-weight: 600;
+    }
+
+    .kitty-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .day-cell {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .day-cell.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .day-cell.completed {
+      border-color: var(--green);
+    }
+
+    .day-num {
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .mini-avatar {
+      width: 38px;
+      height: 36px;
+      margin: 2px 0;
+    }
+
+    .day-breed {
+      font-size: 9px;
+      line-height: 1.15;
+      color: var(--sub);
+      font-weight: 600;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .check-badge {
+      position: absolute;
+      top: 2px;
+      right: 4px;
+      font-size: 10px;
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .float-particle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 17px;
+      z-index: 999;
+      animation: floatUp 0.95s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
+      100% { opacity: 0; transform: translate(-50%, -48px) scale(1.22); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <div class="header">
+      <div class="title-block">
+        <h1>Feed & Pat: 30 Realistic Kittens</h1>
+        <div class="subtitle" id="streakText">Day 1 of 30 · 0/30 Kittens Completed</div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="nightBtn" title="Toggle Night Mode">🌙</button>
+        <button class="icon-btn" id="soundBtn" title="Toggle Sound">🔊</button>
+      </div>
+    </div>
+
+    <!-- Kitten Profile & Routine Card -->
+    <div class="routine-card">
+      <div class="kitty-header-row">
+        <div class="kitty-title" id="kittyTitle">Day 1: Willow · Silver White Tabby</div>
+        <div class="meal-pills">
+          <span class="meal-pill active" id="mealPill1">Meal 1/3</span>
+          <span class="meal-pill" id="mealPill2">Meal 2/3</span>
+          <span class="meal-pill" id="mealPill3">Meal 3/3</span>
+        </div>
+      </div>
+
+      <div class="trait-chips" id="traitChips"></div>
+
+      <div class="checklist">
+        <div class="step-item active" id="stepBefore">
+          <span id="iconBefore">⭕</span>
+          <span id="textBefore">1. Pat Fur Before Meal (0 / 3 strokes)</span>
+        </div>
+        <div class="step-item" id="stepFeed">
+          <span id="iconFeed">⭕</span>
+          <span id="textFeed">2. Feed 3 Bites (0 / 3 bites · Chews 5x each)</span>
+        </div>
+        <div class="step-item" id="stepAfter">
+          <span id="iconAfter">⭕</span>
+          <span id="textAfter">3. Pat Fur After Meal (0 / 3 strokes)</span>
+        </div>
+      </div>
+
+      <div class="status-footer">
+        <span id="moodText">Mood: Curious & Waiting for Pats 🐾</span>
+        <span id="dailyMealsText">Today's Meals: 0 / 3 Complete</span>
+      </div>
+    </div>
+
+    <!-- 5 Touch Zones Selector (Auto-detects on canvas or tap to lock zone) -->
+    <div class="zone-card">
+      <div class="zone-header">
+        <span>TOUCH ZONE (Swipe or Tap Kitten):</span>
+        <span class="zone-sfx-tag" id="zoneSfxHint">Shhh/Swish · Whoosh · Purrrrr</span>
+      </div>
+      <div class="zone-row">
+        <button class="zone-btn active" data-zone="fur"><span>✨</span><span>Stroke Fur</span></button>
+        <button class="zone-btn" data-zone="pat"><span>🖐️</span><span>Pat Kitty</span></button>
+        <button class="zone-btn" data-zone="belly"><span>🤍</span><span>Rub Belly</span></button>
+        <button class="zone-btn" data-zone="chin"><span>😽</span><span>Rub Chin</span></button>
+        <button class="zone-btn" data-zone="ears"><span>👂</span><span>Scratch Ears</span></button>
+      </div>
+    </div>
+
+    <!-- Realistic Kitten Canvas Stage -->
+    <div class="stage-card" id="stageCard">
+      <div class="hud-top">
+        <div class="speech-bubble" id="speechBubble">Swipe my soft fur to pat me before Meal 1!</div>
+        <div class="hud-right">
+          <div class="chew-badge" id="chewBadge">Ready to Pat</div>
+          <button class="meow-test-btn" id="meowBtn">🔊 Hear Meow</button>
+        </div>
+      </div>
+      <canvas id="kittenCanvas" width="460" height="345"></canvas>
+      <div class="stage-banner" id="stageBanner">
+        👋 PAT 3x → 🥣 FEED 3 BITES (5 CHEWS EACH) → 👋 PAT 3x
+      </div>
+    </div>
+
+    <!-- Feeding Dock -->
+    <div class="feed-card">
+      <div class="bite-tracker">
+        <span id="mealHeaderLabel">Meal 1 of 3 · Bites Fed:</span>
+        <div class="bite-dots">
+          <span class="bite-dot" id="biteDot1">Bite 1</span>
+          <span class="bite-dot" id="biteDot2">Bite 2</span>
+          <span class="bite-dot" id="biteDot3">Bite 3</span>
+        </div>
+      </div>
+
+      <div class="treat-row">
+        <button class="treat-btn locked" data-name="Salmon Bite" data-emoji="🍣">
+          <span class="treat-emoji">🍣</span>
+          <span class="treat-name">Salmon</span>
+          <span class="treat-sub">1 Bite</span>
+        </button>
+        <button class="treat-btn locked" data-name="Chicken Cube" data-emoji="🍗">
+          <span class="treat-emoji">🍗</span>
+          <span class="treat-name">Chicken</span>
+          <span class="treat-sub">1 Bite</span>
+        </button>
+        <button class="treat-btn locked" data-name="Kitty Kibble" data-emoji="🧆">
+          <span class="treat-emoji">🧆</span>
+          <span class="treat-name">Kibble</span>
+          <span class="treat-sub">1 Bite</span>
+        </button>
+        <button class="treat-btn locked" data-name="Dried Minnow" data-emoji="🐟">
+          <span class="treat-emoji">🐟</span>
+          <span class="treat-name">Minnow</span>
+          <span class="treat-sub">1 Bite</span>
+        </button>
+      </div>
+      <div class="helper-note" id="helperNote">
+        Swipe across the kitten's fur 3 times before feeding!
+      </div>
+    </div>
+
+    <!-- 30-Day Kitten Calendar -->
+    <div class="calendar-card">
+      <div class="calendar-header">
+        <h2>30 DAYS · 30 UNIQUE KITTENS</h2>
+        <span>Tap any day to visit</span>
+      </div>
+      <div class="kitty-grid" id="kittyGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    // ====== 1. 30 Unique Kittens: 30 Coat Colors, 30 Fur Lengths, 30 Positions, 30 Eye Styles, 30 Meow Profiles ======
+    const KITTIES = [
+      { day: 1,  name: "Willow",    colorName: "Silver White Tabby",  furName: "Medium Plush (15mm)", furLen: 15, pose: "Head-Tilt Sit",   poseId: 0,  tilt: -0.24, bodyX: 0,   bodyY: 0,  eyeSize: 1.08, eyeColor: "#253A44", eye2: "#253A44", eyeStyle: "Big Doe Round",    pupil: "round",  meow: { f0: 680, f1: 940, f2: 560, dur: 0.42, wave: "sine",     vib: 5  }, base: "#F6F4F0", stripe: "#4B4946", shade: "#C9C3BA", nose: "#F29D9D", ear: "pointed", pattern: "bicolorTabby" },
+      { day: 2,  name: "Peaches",   colorName: "Dilute Calico",       furName: "Long Fluffy (22mm)",  furLen: 22, pose: "Curled Loaf",     poseId: 1,  tilt: 0.08,  bodyX: -8,  bodyY: 8,  eyeSize: 1.00, eyeColor: "#4E8A63", eye2: "#4E8A63", eyeStyle: "Soft Almond",      pupil: "oval",   meow: { f0: 740, f1: 1020,f2: 640, dur: 0.36, wave: "triangle", vib: 7  }, base: "#FAF5EE", stripe: "#D98A4E", shade: "#6E625B", nose: "#F5A3A3", ear: "pointed", pattern: "calico" },
+      { day: 3,  name: "Shadow",    colorName: "Midnight Bombay",     furName: "Sleek Velvet (6mm)",  furLen: 6,  pose: "Alert Upright",   poseId: 2,  tilt: 0.02,  bodyX: 0,   bodyY: -4, eyeSize: 1.12, eyeColor: "#E39B27", eye2: "#E39B27", eyeStyle: "Luminous Copper",  pupil: "slit",   meow: { f0: 540, f1: 760, f2: 430, dur: 0.48, wave: "sine",     vib: 3  }, base: "#26252B", stripe: "#161519", shade: "#3B3942", nose: "#383438", ear: "pointed", pattern: "solid" },
+      { day: 4,  name: "Marmalade", colorName: "Warm Ginger Tabby",   furName: "Cotton Puff (19mm)",  furLen: 19, pose: "Paw-Reach Sit",   poseId: 3,  tilt: 0.16,  bodyX: 6,   bodyY: 2,  eyeSize: 1.04, eyeColor: "#5C9C54", eye2: "#5C9C54", eyeStyle: "Emerald Oval",     pupil: "oval",   meow: { f0: 620, f1: 890, f2: 510, dur: 0.44, wave: "triangle", vib: 6  }, base: "#F29F52", stripe: "#B85518", shade: "#FAD4AE", nose: "#F49A9A", ear: "pointed", pattern: "tabby" },
+      { day: 5,  name: "Snowball",  colorName: "Pure Cloud White",    furName: "Angora Silk (26mm)",  furLen: 26, pose: "Shy Peek",        poseId: 4,  tilt: -0.18, bodyX: -12, bodyY: 6,  eyeSize: 1.06, eyeColor: "#4A90E2", eye2: "#74B866", eyeStyle: "Odd-Eyed Blue/Grn",pupil: "round",  meow: { f0: 810, f1: 1120,f2: 710, dur: 0.34, wave: "sine",     vib: 8  }, base: "#FFFFFF", stripe: "#E6E1DA", shade: "#EDE9E3", nose: "#F7A6A6", ear: "tufted",  pattern: "solid" },
+      { day: 6,  name: "Mochi",     colorName: "Seal Point Siamese",  furName: "Fine Satin (8mm)",    furLen: 8,  pose: "Regal Sphinx",    poseId: 5,  tilt: 0.05,  bodyX: 10,  bodyY: 6,  eyeSize: 0.96, eyeColor: "#3A7BD5", eye2: "#3A7BD5", eyeStyle: "Sapphire Slant",   pupil: "slit",   meow: { f0: 510, f1: 790, f2: 410, dur: 0.56, wave: "sawtooth", vib: 4  }, base: "#EFE3D3", stripe: "#4A3628", shade: "#CBB8A2", nose: "#4A372B", ear: "large",   pattern: "points" },
+      { day: 7,  name: "Button",    colorName: "Cream Fold Tabby",    furName: "Dense Wool (16mm)",   furLen: 16, pose: "Crouched Pounce", poseId: 6,  tilt: -0.10, bodyX: 0,   bodyY: 12, eyeSize: 1.15, eyeColor: "#2C221E", eye2: "#2C221E", eyeStyle: "Giant Owl Boba",   pupil: "round",  meow: { f0: 760, f1: 990, f2: 670, dur: 0.31, wave: "sine",     vib: 9  }, base: "#ECE4D9", stripe: "#8C7D6E", shade: "#CFC5B8", nose: "#EA8F8F", ear: "folded",  pattern: "tabby" },
+      { day: 8,  name: "Oreo",      colorName: "Tuxedo Black & White",furName: "Soft Medium (13mm)",  furLen: 13, pose: "Side-Sway Sit",   poseId: 7,  tilt: 0.21,  bodyX: -10, bodyY: 0,  eyeSize: 1.02, eyeColor: "#D4A12A", eye2: "#D4A12A", eyeStyle: "Golden Sunburst",  pupil: "oval",   meow: { f0: 650, f1: 920, f2: 530, dur: 0.40, wave: "triangle", vib: 5  }, base: "#232227", stripe: "#FFFFFF", shade: "#3B3A42", nose: "#F39A9A", ear: "pointed", pattern: "tuxedo" },
+      { day: 9,  name: "Mist",      colorName: "Russian Blue Slate",  furName: "Double Plush (14mm)", furLen: 14, pose: "Chin-Up Proud",   poseId: 8,  tilt: -0.06, bodyX: 4,   bodyY: -6, eyeSize: 0.98, eyeColor: "#46A873", eye2: "#46A873", eyeStyle: "Seafoam Vivid",    pupil: "slit",   meow: { f0: 590, f1: 830, f2: 490, dur: 0.45, wave: "sine",     vib: 4  }, base: "#6F7E8C", stripe: "#4F5C69", shade: "#8E9CA8", nose: "#54606B", ear: "pointed", pattern: "solid" },
+      { day: 10, name: "Timber",    colorName: "Brown Maine Coon",    furName: "Shaggy Mane (28mm)",  furLen: 28, pose: "Wide-Stance Sit", poseId: 9,  tilt: 0.12,  bodyX: 0,   bodyY: 2,  eyeSize: 0.95, eyeColor: "#C99432", eye2: "#C99432", eyeStyle: "Amber Lynx",       pupil: "slit",   meow: { f0: 470, f1: 680, f2: 390, dur: 0.52, wave: "triangle", vib: 11 }, base: "#9C7D60", stripe: "#3E2C1E", shade: "#D4BEA6", nose: "#D68585", ear: "tufted",  pattern: "tabby" },
+      { day: 11, name: "Cinnamon",  colorName: "Ruddy Abyssinian",    furName: "Ultra-Short (5mm)",   furLen: 5,  pose: "Leaning Forward", poseId: 10, tilt: -0.14, bodyX: 8,   bodyY: 5,  eyeSize: 1.05, eyeColor: "#6BA649", eye2: "#6BA649", eyeStyle: "Olive Leaf",       pupil: "oval",   meow: { f0: 710, f1: 980, f2: 600, dur: 0.35, wave: "sine",     vib: 6  }, base: "#C96A36", stripe: "#7D3714", shade: "#E89E70", nose: "#DF8478", ear: "large",   pattern: "ticked" },
+      { day: 12, name: "Cloud",     colorName: "Blue Bicolor Ragdoll",furName: "Cloud Feathers (25mm)",furLen:25, pose: "Sleepy Lounge",   poseId: 11, tilt: 0.19,  bodyX: -6,  bodyY: 9,  eyeSize: 1.07, eyeColor: "#488AC7", eye2: "#488AC7", eyeStyle: "Sky Blue Doe",     pupil: "round",  meow: { f0: 660, f1: 910, f2: 580, dur: 0.47, wave: "sine",     vib: 7  }, base: "#FAF7F2", stripe: "#7E7773", shade: "#DFD9D2", nose: "#F49C9C", ear: "pointed", pattern: "ragdoll" },
+      { day: 13, name: "Leopard",   colorName: "Golden Bengal Spot",  furName: "Glitter Pelt (7mm)",  furLen: 7,  pose: "Stalking Low",    poseId: 12, tilt: -0.09, bodyX: 11,  bodyY: 10, eyeSize: 1.01, eyeColor: "#549E62", eye2: "#549E62", eyeStyle: "Jade Rim",         pupil: "slit",   meow: { f0: 560, f1: 840, f2: 460, dur: 0.39, wave: "sawtooth", vib: 5  }, base: "#DDA04B", stripe: "#593515",
