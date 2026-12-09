@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Feed & Pat: 30 Realistic Kittens</title>
+  <style>
+    :root {
+      --bg: #F5EFE7;
+      --card: #FFFFFF;
+      --text: #352922;
+      --sub: #7C6E63;
+      --accent: #E27852;
+      --accent-soft: #FCECE5;
+      --border: #E6DDD3;
+      --green: #3C9962;
+      --shadow: 0 8px 24px rgba(53, 41, 34, 0.08);
+    }
+
+    body.night-mode {
+      --bg: #171620;
+      --card: #22202E;
+      --text: #F5EFE6;
+      --sub: #A79EB5;
+      --accent: #F29368;
+      --accent-soft: #363046;
+      --border: #373347;
+      --green: #61C086;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      padding: 12px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .subtitle {
+      font-size: 11.5px;
+      color: var(--sub);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    /* Routine & Specs Card */
+    .routine-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 11px 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .kitty-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .kitty-title {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .meal-pills {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .meal-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--sub);
+    }
+
+    .meal-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .meal-pill.done {
+      background: #E4F5EC;
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .trait-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--sub);
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      margin-bottom: 7px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--sub);
+      font-weight: 500;
+    }
+
+    .step-item.active {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .step-item.done {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .status-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 11px;
+      color: var(--sub);
+      font-weight: 600;
+    }
+
+    /* Touch Zone Bar */
+    .zone-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .zone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 6px;
+    }
+
+    .zone-sfx-tag {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .zone-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .zone-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 6px 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.1s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .zone-btn:active {
+      transform: scale(0.94);
+    }
+
+    .zone-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Realistic Kitten Room Stage */
+    .stage-card {
+      position: relative;
+      width: 100%;
+      height: 345px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      touch-action: none;
+      background: #D7CBB8;
+    }
+
+    #kittenCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hud-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .speech-bubble {
+      background: rgba(255, 253, 249, 0.93);
+      color: #352922;
+      padding: 7px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      max-width: 72%;
+      line-height: 1.3;
+    }
+
+    .hud-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+
+    .chew-badge {
+      background: rgba(45, 34, 27, 0.85);
+      color: #FFFDF9;
+      padding: 5px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .meow-test-btn {
+      pointer-events: auto;
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid rgba(53, 41, 34, 0.15);
+      color: #352922;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .stage-banner {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      background: rgba(38, 29, 23, 0.84);
+      color: #FFFDF9;
+      backdrop-filter: blur(4px);
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    /* Feeding Dock */
+    .feed-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .bite-tracker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .bite-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .bite-dot {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--sub);
+    }
+
+    .bite-dot.eaten {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .treat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .treat-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .treat-btn:active {
+      transform: scale(0.93);
+    }
+
+    .treat-btn.ready {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .treat-btn.locked {
+      opacity: 0.52;
+    }
+
+    .treat-emoji {
+      font-size: 22px;
+    }
+
+    .treat-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .treat-sub {
+      font-size: 10px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .helper-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--sub);
+      margin-top: 7px;
+      font-weight: 600;
+    }
+
+    /* 30-Day Kitten Calendar */
+    .calendar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .calendar-header h2 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .calendar-header span {
+      font-size: 11px;
+      color: var(--sub);
+      font-weight: 600;
+    }
+
+    .kitty-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .day-cell {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .day-cell.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .day-cell.completed {
+      border-color: var(--green);
+    }
+
+    .day-num {
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .mini-avatar {
+      width: 38px;
+      height: 36px;
+      margin: 2px 0;
+    }
+
+    .day-breed {
+      font-size: 9px;
+      line-height: 1.15;
+      color: var(--sub);
+      font-weight: 600;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .check-badge {
+      position: absolute;
+      top: 2px;
+      right: 4px;
+      font-size: 10px;
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .float-particle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 17px;
+      z-index: 999;
+      animation: floatUp 0.95s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
+      100% { opacity: 0; transform: translate(-50%, -48px) scale(1.22); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <div class="header">
+      <div class="title-block">
+        <h1>Feed & Pat: 30 Realistic Kittens</h1>
+        <div class="subtitle" id="streakText">Day 1 of 30 · 0/30 Kittens Completed</div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="nightBtn" title="Toggle Night Mode">🌙</button>
+        <button class="icon-btn" id="soundBtn" title="Toggle Sound">🔊</button>
+      </div>
+    </div>
+
+    <!-- Kitten Profile & Routine Card -->
+    <div class="routine-card">
+      <div class="kitty-header-row">
+        <div class="kitty-title" id="kittyTitle">Day 1: Willow · Silver White Tabby</div>
+        <div class="meal-pills">
+          <span class="meal-pill active" id="mealPill1">Meal 1/3</span>
+          <span class="meal-pill" id="mealPill2">Meal 2/3</span>
+          <span class="meal-pill" id="mealPill3">Meal 3/3</span>
+        </div>
+      </div>
+
+      <div class="trait-chips" id="traitChips"></div>
+
+      <div class="checklist">
+        <div class="step-item active" id="stepBefore">
+          <span id="iconBefore">⭕</span>
+          <span id="textBefore">1. Pat Fur Before Meal (0 / 3 strokes)</span>
+        </div>
+        <div class="step-item" id="stepFeed">
+          <span id="iconFeed">⭕</span>
+          <span id="textFeed">2. Feed 3 Bites (0 / 3 bites · Chews 5x each)</span>
+        </div>
+        <div class="step-item" id="stepAfter">
+          <span id="iconAfter">⭕</span>
+          <span id="textAfter">3. Pat Fur After Meal (0 / 3 strokes)</span>
+        </div>
+      </div>
+
+      <div class="status-footer">
+        <span id="moodText">Mood: Curious & Waiting for Pats 🐾</span>
+        <span id="dailyMealsText">Today's Meals: 0 / 3 Complete</span>
+      </div>
+    </div>
+
+    <!-- 5 Touch Zones Selector (Auto-detects on canvas or tap to lock zone) -->
+    <div class="zone-card">
+      <div class="zone-header">
+        <span>TOUCH ZONE (Swipe or Tap Kitten):</span>
+        <span class="zone-sfx-tag" id="zoneSfxHint">Shhh/Swish · Whoosh · Purrrrr</span>
+      </div>
+      <div class="zone-row">
+        <button class="zone-btn active" data-zone="fur"><span>✨</span><span>Stroke Fur</span></button>
+        <button class="zone-btn" data-zone="pat"><span>🖐️</span><span>Pat Kitty</span></button>
+        <button class="zone-btn" data-zone="belly"><span>🤍</span><span>Rub Belly</span></button>
+        <button class="zone-btn" data-zone="chin"><span>😽</span><span>Rub Chin</span></button>
+        <button class="zone-btn" data-zone="ears"><span>👂</span><span>Scratch Ears</span></button>
+      </div>
+    </div>
+
+    <!-- Realistic Kitten Canvas Stage -->
+    <div class="stage-card" id="stageCard">
+      <div class="hud-top">
+        <div class="speech-bubble" id="speechBubble">Swipe my soft fur to pat me before Meal 1!</div>
+        <div class="hud-right">
+          <div class="chew-badge" id="chewBadge">Ready to Pat</div>
+          <button class="meow-test-btn" id="meowBtn">🔊 Hear Meow</button>
+        </div>
+      </div>
+      <canvas id="kittenCanvas" width="460" height="345"></canvas>
+      <div class="stage-banner" id="stageBanner">
+        👋 PAT 3x → 🥣 FEED 3 BITES (5 CHEWS EACH) → 👋 PAT 3x
+      </div>
+    </div>
+
+    <!-- Feeding Dock -->
+    <div class="feed-card">
+      <div class="bite-tracker">
+        <span id="mealHeaderLabel">Meal 1 of 3 · Bites Fed:</span>
+        <div class="bite-dots">
+          <span class="bite-dot" id="biteDot1">Bite 1</span>
+          <span class="bite-dot" id="biteDot2">Bite 2</span>
+          <span class="bite-dot" id="biteDot3">Bite 3</span>
+        </div>
+      </div>
+
+      <div class="treat-row">
+        <button class="treat-btn locked" data-name="Salmon Bite" data-emoji="🍣">
+          <span class="treat-emoji">🍣</span>
+          <span class="treat-name">Salmon</span>
+          <span class="treat-sub">1 Bite</span>
+        </button>
+        <button class="treat-btn locked" data-name="Chicken Cube" data-emoji="🍗">
+          <span class="treat-emoji">🍗</span>
+          <span class="treat-name">Chicken</span>
+          <span class="treat-sub">1 Bite</span>
+        </button>
+        <button class="treat-btn locked" data-name="Kitty Kibble" data-emoji="🧆">
+          <span class="treat-emoji">🧆</span>
+          <span class="treat-name">Kibble</span>
+          <span class="treat-sub">1 Bite</span>
+        </button>
+        <button class="treat-btn locked" data-name="Dried Minnow" data-emoji="🐟">
+          <span class="treat-emoji">🐟</span>
+          <span class="treat-name">Minnow</span>
+          <span class="treat-sub">1 Bite</span>
+        </button>
+      </div>
+      <div class="helper-note" id="helperNote">
+        Swipe across the kitten's fur 3 times before feeding!
+      </div>
+    </div>
+
+    <!-- 30-Day Kitten Calendar -->
+    <div class="calendar-card">
+      <div class="calendar-header">
+        <h2>30 DAYS · 30 UNIQUE KITTENS</h2>
+        <span>Tap any day to visit</span>
+      </div>
+      <div class="kitty-grid" id="kittyGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    // ====== 1. 30 Unique Kittens: 30 Coat Colors, 30 Fur Lengths, 30 Positions, 30 Eye Styles, 30 Meow Profiles ======
+    const KITTIES = [
+      { day: 1,  name: "Willow",    colorName: "Silver White Tabby",  furName: "Medium Plush (15mm)", furLen: 15, pose: "Head-Tilt Sit",   poseId: 0,  tilt: -0.24, bodyX: 0,   bodyY: 0,  eyeSize: 1.08, eyeColor: "#253A44", eye2: "#253A44", eyeStyle: "Big Doe Round",    pupil: "round",  meow: { f0: 680, f1: 940, f2: 560, dur: 0.42, wave: "sine",     vib: 5  }, base: "#F6F4F0", stripe: "#4B4946", shade: "#C9C3BA", nose: "#F29D9D", ear: "pointed", pattern: "bicolorTabby" },
+      { day: 2,  name: "Peaches",   colorName: "Dilute Calico",       furName: "Long Fluffy (22mm)",  furLen: 22, pose: "Curled Loaf",     poseId: 1,  tilt: 0.08,  bodyX: -8,  bodyY: 8,  eyeSize: 1.00, eyeColor: "#4E8A63", eye2: "#4E8A63", eyeStyle: "Soft Almond",      pupil: "oval",   meow: { f0: 740, f1: 1020,f2: 640, dur: 0.36, wave: "triangle", vib: 7  }, base: "#FAF5EE", stripe: "#D98A4E", shade: "#6E625B", nose: "#F5A3A3", ear: "pointed", pattern: "calico" },
+      { day: 3,  name: "Shadow",    colorName: "Midnight Bombay",     furName: "Sleek Velvet (6mm)",  furLen: 6,  pose: "Alert Upright",   poseId: 2,  tilt: 0.02,  bodyX: 0,   bodyY: -4, eyeSize: 1.12, eyeColor: "#E39B27", eye2: "#E39B27", eyeStyle: "Luminous Copper",  pupil: "slit",   meow: { f0: 540, f1: 760, f2: 430, dur: 0.48, wave: "sine",     vib: 3  }, base: "#26252B", stripe: "#161519", shade: "#3B3942", nose: "#383438", ear: "pointed", pattern: "solid" },
+      { day: 4,  name: "Marmalade", colorName: "Warm Ginger Tabby",   furName: "Cotton Puff (19mm)",  furLen: 19, pose: "Paw-Reach Sit",   poseId: 3,  tilt: 0.16,  bodyX: 6,   bodyY: 2,  eyeSize: 1.04, eyeColor: "#5C9C54", eye2: "#5C9C54", eyeStyle: "Emerald Oval",     pupil: "oval",   meow: { f0: 620, f1: 890, f2: 510, dur: 0.44, wave: "triangle", vib: 6  }, base: "#F29F52", stripe: "#B85518", shade: "#FAD4AE", nose: "#F49A9A", ear: "pointed", pattern: "tabby" },
+      { day: 5,  name: "Snowball",  colorName: "Pure Cloud White",    furName: "Angora Silk (26mm)",  furLen: 26, pose: "Shy Peek",        poseId: 4,  tilt: -0.18, bodyX: -12, bodyY: 6,  eyeSize: 1.06, eyeColor: "#4A90E2", eye2: "#74B866", eyeStyle: "Odd-Eyed Blue/Grn",pupil: "round",  meow: { f0: 810, f1: 1120,f2: 710, dur: 0.34, wave: "sine",     vib: 8  }, base: "#FFFFFF", stripe: "#E6E1DA", shade: "#EDE9E3", nose: "#F7A6A6", ear: "tufted",  pattern: "solid" },
+      { day: 6,  name: "Mochi",     colorName: "Seal Point Siamese",  furName: "Fine Satin (8mm)",    furLen: 8,  pose: "Regal Sphinx",    poseId: 5,  tilt: 0.05,  bodyX: 10,  bodyY: 6,  eyeSize: 0.96, eyeColor: "#3A7BD5", eye2: "#3A7BD5", eyeStyle: "Sapphire Slant",   pupil: "slit",   meow: { f0: 510, f1: 790, f2: 410, dur: 0.56, wave: "sawtooth", vib: 4  }, base: "#EFE3D3", stripe: "#4A3628", shade: "#CBB8A2", nose: "#4A372B", ear: "large",   pattern: "points" },
+      { day: 7,  name: "Button",    colorName: "Cream Fold Tabby",    furName: "Dense Wool (16mm)",   furLen: 16, pose: "Crouched Pounce", poseId: 6,  tilt: -0.10, bodyX: 0,   bodyY: 12, eyeSize: 1.15, eyeColor: "#2C221E", eye2: "#2C221E", eyeStyle: "Giant Owl Boba",   pupil: "round",  meow: { f0: 760, f1: 990, f2: 670, dur: 0.31, wave: "sine",     vib: 9  }, base: "#ECE4D9", stripe: "#8C7D6E", shade: "#CFC5B8", nose: "#EA8F8F", ear: "folded",  pattern: "tabby" },
+      { day: 8,  name: "Oreo",      colorName: "Tuxedo Black & White",furName: "Soft Medium (13mm)",  furLen: 13, pose: "Side-Sway Sit",   poseId: 7,  tilt: 0.21,  bodyX: -10, bodyY: 0,  eyeSize: 1.02, eyeColor: "#D4A12A", eye2: "#D4A12A", eyeStyle: "Golden Sunburst",  pupil: "oval",   meow: { f0: 650, f1: 920, f2: 530, dur: 0.40, wave: "triangle", vib: 5  }, base: "#232227", stripe: "#FFFFFF", shade: "#3B3A42", nose: "#F39A9A", ear: "pointed", pattern: "tuxedo" },
+      { day: 9,  name: "Mist",      colorName: "Russian Blue Slate",  furName: "Double Plush (14mm)", furLen: 14, pose: "Chin-Up Proud",   poseId: 8,  tilt: -0.06, bodyX: 4,   bodyY: -6, eyeSize: 0.98, eyeColor: "#46A873", eye2: "#46A873", eyeStyle: "Seafoam Vivid",    pupil: "slit",   meow: { f0: 590, f1: 830, f2: 490, dur: 0.45, wave: "sine",     vib: 4  }, base: "#6F7E8C", stripe: "#4F5C69", shade: "#8E9CA8", nose: "#54606B", ear: "pointed", pattern: "solid" },
+      { day: 10, name: "Timber",    colorName: "Brown Maine Coon",    furName: "Shaggy Mane (28mm)",  furLen: 28, pose: "Wide-Stance Sit", poseId: 9,  tilt: 0.12,  bodyX: 0,   bodyY: 2,  eyeSize: 0.95, eyeColor: "#C99432", eye2: "#C99432", eyeStyle: "Amber Lynx",       pupil: "slit",   meow: { f0: 470, f1: 680, f2: 390, dur: 0.52, wave: "triangle", vib: 11 }, base: "#9C7D60", stripe: "#3E2C1E", shade: "#D4BEA6", nose: "#D68585", ear: "tufted",  pattern: "tabby" },
+      { day: 11, name: "Cinnamon",  colorName: "Ruddy Abyssinian",    furName: "Ultra-Short (5mm)",   furLen: 5,  pose: "Leaning Forward", poseId: 10, tilt: -0.14, bodyX: 8,   bodyY: 5,  eyeSize: 1.05, eyeColor: "#6BA649", eye2: "#6BA649", eyeStyle: "Olive Leaf",       pupil: "oval",   meow: { f0: 710, f1: 980, f2: 600, dur: 0.35, wave: "sine",     vib: 6  }, base: "#C96A36", stripe: "#7D3714", shade: "#E89E70", nose: "#DF8478", ear: "large",   pattern: "ticked" },
+      { day: 12, name: "Cloud",     colorName: "Blue Bicolor Ragdoll",furName: "Cloud Feathers (25mm)",furLen:25, pose: "Sleepy Lounge",   poseId: 11, tilt: 0.19,  bodyX: -6,  bodyY: 9,  eyeSize: 1.07, eyeColor: "#488AC7", eye2: "#488AC7", eyeStyle: "Sky Blue Doe",     pupil: "round",  meow: { f0: 660, f1: 910, f2: 580, dur: 0.47, wave: "sine",     vib: 7  }, base: "#FAF7F2", stripe: "#7E7773", shade: "#DFD9D2", nose: "#F49C9C", ear: "pointed", pattern: "ragdoll" },
+      { day: 13, name: "Leopard",   colorName: "Golden Bengal Spot",  furName: "Glitter Pelt (7mm)",  furLen: 7,  pose: "Stalking Low",    poseId: 12, tilt: -0.09, bodyX: 11,  bodyY: 10, eyeSize: 1.01, eyeColor: "#549E62", eye2: "#549E62", eyeStyle: "Jade Rim",         pupil: "slit",   meow: { f0: 560, f1: 840, f2: 460, dur: 0.39, wave: "sawtooth", vib: 5  }, base: "#DDA04B", stripe: "#593515", shade: "#F5D7A4", nose: "#DE8376", ear: "round",   pattern: "spotted" },
+      { day: 14, name: "Ember",     colorName: "Tortoiseshell Brindle",furName:"Medium Wavy (17mm)",  furLen: 17, pose: "Perky Ear-Turn",  poseId: 13, tilt: 0.23,  bodyX: -5,  bodyY: -2, eyeSize: 1.04, eyeColor: "#63A358", eye2: "#D9922B", eyeStyle: "Chimera Grn/Gold", pupil: "oval",   meow: { f0: 690, f1: 960, f2: 570, dur: 0.38, wave: "triangle", vib: 6  }, base: "#362C27", stripe: "#D97A34", shade: "#E5B567", nose: "#4A3A34", ear: "pointed", pattern: "tortie" },
+      { day: 15, name: "Pebble",    colorName: "British Blue-Gray",   furName: "Crisp Plush (12mm)",  furLen: 12, pose: "Chubby Teddy Sit",poseId: 14, tilt: -0.04, bodyX: 0,   bodyY: 4,  eyeSize: 1.10, eyeColor: "#E59424", eye2: "#E59424", eyeStyle: "Marigold Round",   pupil: "round",  meow: { f0: 520, f1: 730, f2: 440, dur: 0.46, wave: "sine",     vib: 3  }, base: "#889099", stripe: "#636B73", shade: "#AEB5BD", nose: "#5A6069", ear: "round",   pattern: "solid" },
+      { day: 16, name: "Peach",     colorName: "Warm Pink Sphynx",    furName: "Peach Fuzz (2mm)",    furLen: 2,  pose: "Gargoyle Perch",  poseId: 15, tilt: 0.15,  bodyX: 7,   bodyY: -3, eyeSize: 1.14, eyeColor: "#4FA386", eye2: "#4FA386", eyeStyle: "Aqua Lemon",       pupil: "oval",   meow: { f0: 610, f1: 930, f2: 480, dur: 0.50, wave: "sawtooth", vib: 8  }, base: "#EAB9A8", stripe: "#C99685", shade: "#F7D5C8", nose: "#D98E80", ear: "large",   pattern: "wrinkle" },
+      { day: 17, name: "Honey",     colorName: "Golden Chinchilla",   furName: "Halo Fluff (27mm)",   furLen: 27, pose: "Cozy Tuck",       poseId: 16, tilt: -0.17, bodyX: -7,  bodyY: 7,  eyeSize: 1.11, eyeColor: "#3CA674", eye2: "#3CA674", eyeStyle: "Kohl-Lined Emerald",pupil:"round",  meow: { f0: 780, f1: 1050,f2: 660, dur: 0.37, wave: "sine",     vib: 7  }, base: "#F6DCA9", stripe: "#C49147", shade: "#FFF7E8", nose: "#F29494", ear: "round",   pattern: "tipped" },
+      { day: 18, name: "Cocoa",     colorName: "Havana Chocolate",    furName: "Glossy Mink (9mm)",   furLen: 9,  pose: "Stretching Paw",  poseId: 17, tilt: 0.11,  bodyX: 9,   bodyY: 3,  eyeSize: 1.03, eyeColor: "#64AD56", eye2: "#64AD56", eyeStyle: "Chartreuse Glow",  pupil: "oval",   meow: { f0: 570, f1: 810, f2: 470, dur: 0.43, wave: "triangle", vib: 4  }, base: "#5C3A28", stripe: "#3D2316", shade: "#7D533C", nose: "#664030", ear: "large",   pattern: "solid" },
+      { day: 19, name: "Muffin",    colorName: "Lilac Point Birman",  furName: "Silky Down (21mm)",   furLen: 21, pose: "Angel Paws",      poseId: 18, tilt: -0.13, bodyX: -4,  bodyY: 2,  eyeSize: 1.06, eyeColor: "#4D92DB", eye2: "#4D92DB", eyeStyle: "Cornflower Deep",  pupil: "round",  meow: { f0: 730, f1: 990, f2: 620, dur: 0.39, wave: "sine",     vib: 6  }, base: "#F8F3EC", stripe: "#8A7D85", shade: "#E6DFD8", nose: "#8C7B82", ear: "pointed", pattern: "points" },
+      { day: 20, name: "Pip",       colorName: "Mi-Ke Bobtail",       furName: "Breezy Coat (11mm)",  furLen: 11, pose: "Playful Hop",     poseId: 19, tilt: 0.25,  bodyX: 12,  bodyY: -5, eyeSize: 1.05, eyeColor: "#D99A26", eye2: "#4A8EC2", eyeStyle: "Gold & Sky Odd",   pupil: "round",  meow: { f0: 790, f1: 1080,f2: 680, dur: 0.30, wave: "triangle", vib: 9  }, base: "#FCF9F4", stripe: "#E0742B", shade: "#2B2826", nose: "#F59E9E", ear: "pointed", pattern: "calico" },
+      { day: 21, name: "Fjord",     colorName: "Silver Norwegian",    furName: "Winter Ruff (29mm)",  furLen: 29, pose: "Snow-Lion Pose",  poseId: 20, tilt: -0.07, bodyX: -3,  bodyY: -3, eyeSize: 0.97, eyeColor: "#70A352", eye2: "#70A352", eyeStyle: "Nordic Moss",      pupil: "slit",   meow: { f0: 490, f1: 710, f2: 400, dur: 0.54, wave: "triangle", vib: 10 }, base: "#7D7873", stripe: "#3D3A37", shade: "#F2EFEA", nose: "#E08D8D", ear: "tufted",  pattern: "tuxedo" },
+      { day: 22, name: "Apricot",   colorName: "Peachy Cream Tabby",  furName: "Velour Fuzz (13mm)",  furLen: 13, pose: "Bashful Tilt",    poseId: 21, tilt: -0.26, bodyX: -9,  bodyY: 5,  eyeSize: 1.09, eyeColor: "#3D6E8C", eye2: "#3D6E8C", eyeStyle: "Kitten Slate Blue",pupil: "round",  meow: { f0: 750, f1: 1010,f2: 650, dur: 0.35, wave: "sine",     vib: 7  }, base: "#F7C594", stripe: "#D98A48", shade: "#FDE7CF", nose: "#F59C9C", ear: "pointed", pattern: "tabby" },
+      { day: 23, name: "Storm",     colorName: "Charcoal Nebelung",   furName: "Misty Plume (24mm)",  furLen: 24, pose: "Cloud-Sprawl",    poseId: 22, tilt: 0.14,  bodyX: 5,   bodyY: 8,  eyeSize: 1.03, eyeColor: "#4AB378", eye2: "#4AB378", eyeStyle: "Vivid Jade",       pupil: "oval",   meow: { f0: 550, f1: 790, f2: 450, dur: 0.49, wave: "sine",     vib: 5  }, base: "#5A6370", stripe: "#3B424D", shade: "#828D9C", nose: "#4E5661", ear: "tufted",  pattern: "solid" },
+      { day: 24, name: "Spot",      colorName: "Tawny Ocicat",        furName: "Sleek Athletic (6mm)",furLen: 6,  pose: "Ready-Set Sit",   poseId: 23, tilt: -0.11, bodyX: 7,   bodyY: -2, eyeSize: 1.02, eyeColor: "#D99626", eye2: "#D99626", eyeStyle: "Topaz Ring",       pupil: "slit",   meow: { f0: 640, f1: 910, f2: 520, dur: 0.37, wave: "triangle", vib: 4  }, base: "#CFA982", stripe: "#634226", shade: "#EEDAC2", nose: "#DF887C", ear: "large",   pattern: "spotted" },
+      { day: 25, name: "Pearl",     colorName: "Ivory Angora",        furName: "Feather Wisps (23mm)",furLen: 23, pose: "Graceful Twist",  poseId: 24, tilt: 0.17,  bodyX: -8,  bodyY: 1,  eyeSize: 1.07, eyeColor: "#52A0D9", eye2: "#52A0D9", eyeStyle: "Ice Crystal",      pupil: "oval",   meow: { f0: 820, f1: 1140,f2: 720, dur: 0.33, wave: "sine",     vib: 8  }, base: "#FDFCFA", stripe: "#E8E2D8", shade: "#F2EDE6", nose: "#F6A2A2", ear: "large",   pattern: "solid" },
+      { day: 26, name: "Fox",       colorName: "Sorrel Somali",       furName: "Fox Brush (20mm)",    furLen: 20, pose: "Curious Lean",    poseId: 25, tilt: -0.20, bodyX: 10,  bodyY: 4,  eyeSize: 1.06, eyeColor: "#75A84A", eye2: "#75A84A", eyeStyle: "Forest Peridot",   pupil: "oval",   meow: { f0: 670, f1: 950, f2: 550, dur: 0.41, wave: "triangle", vib: 6  }, base: "#CF6E34", stripe: "#823812", shade: "#F0B586", nose: "#E38678", ear: "large",   pattern: "ticked" },
+      { day: 27, name: "Boots",     colorName: "Fawn Snowshoe",       furName: "Smooth Plush (10mm)", furLen: 10, pose: "Mitten-Tuck",     poseId: 26, tilt: 0.06,  bodyX: -4,  bodyY: 6,  eyeSize: 1.08, eyeColor: "#488ED6", eye2: "#488ED6", eyeStyle: "Cobalt Round",     pupil: "round",  meow: { f0: 700, f1: 970, f2: 590, dur: 0.38, wave: "sine",     vib: 5  }, base: "#EADCCB", stripe: "#5C4536", shade: "#FFFFFF", nose: "#F09898", ear: "pointed", pattern: "points" },
+      { day: 28, name: "Slate",     colorName: "French Chartreux",    furName: "Woolly Undercoat(15mm)",furLen:15, pose: "Smiling Loaf",    poseId: 27, tilt: -0.05, bodyX: 2,   bodyY: 9,  eyeSize: 1.04, eyeColor: "#E69822", eye2: "#E69822", eyeStyle: "Tangerine Glow",   pupil: "round",  meow: { f0: 500, f1: 720, f2: 420, dur: 0.48, wave: "sine",     vib: 3  }, base: "#67727E", stripe: "#4C555E", shade: "#87929E", nose: "#545D66", ear: "pointed", pattern: "solid" },
+      { day: 29, name: "Nutmeg",    colorName: "Cinnamon Classic Tabby",furName:"Fluffy Ruff (18mm)",  furLen: 18, pose: "Perky Head-Cock", poseId: 28, tilt: 0.22,  bodyX: -6,  bodyY: -1, eyeSize: 1.10, eyeColor: "#4D8A6B", eye2: "#4D8A6B", eyeStyle: "Teal Kitten",      pupil: "round",  meow: { f0: 720, f1: 1000,f2: 610, dur: 0.36, wave: "triangle", vib: 7  }, base: "#DFC3A6", stripe: "#7A5236", shade: "#F7ECE1", nose: "#EE9393", ear: "pointed", pattern: "bicolorTabby" },
+      { day: 30, name: "Buttercup", colorName: "Pastel Calico Longhair",furName:"Royal Cloud (30mm)", furLen: 30, pose: "Celebration Sit", poseId: 29, tilt: -0.15, bodyX: 0,   bodyY: 0,  eyeSize: 1.13, eyeColor: "#4E9A6E", eye2: "#4A8EC2", eyeStyle: "Starlight Odd-Eye",pupil: "round",  meow: { f0: 770, f1: 1090,f2: 660, dur: 0.44, wave: "sine",     vib: 9  }, base: "#FCF8F2", stripe: "#E5853E", shade: "#453B36", nose: "#F59D9D", ear: "tufted",  pattern: "calico" }
+    ];
+
+    // ====== 2. Persistent State ======
+    let currentDay = 1;
+    let progressMap = JSON.parse(localStorage.getItem("realisticKittens30_v1") || "{}");
+    let soundOn = true;
+    let selectedZone = "fur";
+    let bellyRubCount = 0;
+
+    function getDayState(day) {
+      if (!progressMap[day]) {
+        progressMap[day] = {
+          mealsDone: 0,
+          beforePats: 0,
+          bitesFed: 0,
+          afterPats: 0,
+          completed: false
+        };
+      }
+      return progressMap[day];
+    }
+
+    function saveState() {
+      localStorage.setItem("realisticKittens30_v1", JSON.stringify(progressMap));
+    }
+
+    // ====== 3. Eating & 5-Chew Animation State (Slowed for calm pacing) ======
+    let eatState = {
+      phase: "idle",
+      emoji: "🍣",
+      name: "Salmon",
+      progress: 0,
+      takeTimer: 0,
+      chewCount: 0,
+      chewTimer: 0
+    };
+
+    // ====== 4. Very Soft & Slow Web Audio Synthesizer ======
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+    let lastSfxTime = 0;
+    let strokeCycle = 0;
+
+    function ensureAudio() {
+      if (!soundOn) return false;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return true;
+    }
+
+    function createNoiseBuffer(durationSec) {
+      const len = Math.max(1, Math.floor(audioCtx.sampleRate * durationSec));
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      return buf;
+    }
+
+    function playFilteredNoise(dur, filterType, startFreq, endFreq, q, peakGain, delaySec = 0) {
+      const now = audioCtx.currentTime + delaySec;
+      const src = audioCtx.createBufferSource();
+      src.buffer = createNoiseBuffer(dur + 0.08);
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = filterType;
+      filter.frequency.setValueAtTime(startFreq, now);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + dur);
+      filter.Q.setValueAtTime(q, now);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.0004, now);
+      gain.gain.linearRampToValueAtTime(peakGain, now + Math.min(0.11, dur * 0.35));
+      gain.gain.exponentialRampToValueAtTime(0.0004, now + dur);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      src.start(now);
+      src.stop(now + dur + 0.04);
+    }
+
+    function playPurrrrr(dur = 0.72, baseFreq = 46, gainAmt = 0.055) {
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      const gain = audioCtx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(baseFreq, now);
+
+      lfo.type = "sine";
+      lfo.frequency.setValueAtTime(19, now);
+      lfoGain.gain.setValueAtTime(0.032, now);
+
+      gain.gain.setValueAtTime(0.0004, now);
+      gain.gain.linearRampToValueAtTime(gainAmt, now + 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.0005, now + dur);
+
+      lfo.connect(lfoGain);
+      lfoGain.connect(gain.gain);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      lfo.start(now);
+      osc.stop(now + dur + 0.04);
+      lfo.stop(now + dur + 0.04);
+    }
+
+    function playMrrpChirrup(basePitch = 560) {
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const trill = audioCtx.createOscillator();
+      const trillGain = audioCtx.createGain();
+      const lp = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(basePitch * 0.85, now);
+      osc.frequency.exponentialRampToValueAtTime(basePitch * 1.18, now + 0.16);
+      osc.frequency.exponentialRampToValueAtTime(basePitch * 0.96, now + 0.36);
+
+      trill.type = "sine";
+      trill.frequency.setValueAtTime(22, now);
+      trillGain.gain.setValueAtTime(14, now);
+      trill.connect(trillGain);
+      trillGain.connect(osc.frequency);
+
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(1250, now);
+
+      gain.gain.setValueAtTime(0.0004, now);
+      gain.gain.linearRampToValueAtTime(0.055, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.38);
+
+      osc.connect(lp);
+      lp.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      trill.start(now);
+      osc.stop(now + 0.40);
+      trill.stop(now + 0.40);
+    }
+
+    function playChurr(basePitch = 520) {
+      playPurrrrr(0.68, 44, 0.05);
+      playMrrpChirrup(basePitch);
+    }
+
+    function playBearTrapSnapHiss() {
+      // Soft, slow playful Mrow + gentle Hiss + soft Snap
+      playMrrpChirrup(430);
+      playFilteredNoise(0.42, "bandpass", 2200, 3400, 1.8, 0.045, 0.12);
+      const now = audioCtx.currentTime + 0.34;
+      const snapOsc = audioCtx.createOscillator();
+      const lp = audioCtx.createBiquadFilter();
+      const snapGain = audioCtx.createGain();
+      snapOsc.type = "sine";
+      snapOsc.frequency.setValueAtTime(220, now);
+      snapOsc.frequency.exponentialRampToValueAtTime(85, now + 0.14);
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(600, now);
+      snapGain.gain.setValueAtTime(0.0005, now);
+      snapGain.gain.linearRampToValueAtTime(0.05, now + 0.03);
+      snapGain.gain.exponentialRampToValueAtTime(0.0005, now + 0.15);
+      snapOsc.connect(lp);
+      lp.connect(snapGain);
+      snapGain.connect(audioCtx.destination);
+      snapOsc.start(now);
+      snapOsc.stop(now + 0.17);
+    }
+
+    function playZoneSound(zone, k, speedFactor = 1) {
+      if (!ensureAudio()) {
+        return { sfx: "Purr", emoji: "🐾" };
+      }
+      const nowMs = Date.now();
+      if (nowMs - lastSfxTime < 460) return null;
+      lastSfxTime = nowMs;
+
+      strokeCycle++;
+      const fluffy = k.furLen >= 18;
+
+      if (zone === "fur") {
+        // Slow, soft Shhh/Swish or Whoosh + slow Purrrrr
+        if (fluffy || speedFactor > 1.2) {
+          playFilteredNoise(0.52, "bandpass", 520, 1050, 1.2, 0.052, 0);
+        } else {
+          playFilteredNoise(0.46, "bandpass", 1200, 1850, 1.5, 0.042, 0);
+        }
+        playPurrrrr(0.75, 46, 0.055);
+        const tag = fluffy ? "Soft Whoosh · Purrrrr" : (strokeCycle % 2 === 0 ? "Gentle Swish · Purrrrr" : "Soft Shhh · Purrrrr");
+        return { sfx: tag, emoji: "✨" };
+      }
+
+      if (zone === "pat") {
+        // Gentle, slow Pat-pat/Tap-tap or soft Thump + gentle Mrrp/Chirrup
+        const isBongo = (k.poseId % 5 === 1 || k.poseId === 14 || k.poseId === 27);
+        if (isBongo) {
+          const now = audioCtx.currentTime;
+          [0, 0.24].forEach((d) => {
+            const thump = audioCtx.createOscillator();
+            const lp = audioCtx.createBiquadFilter();
+            const g = audioCtx.createGain();
+            thump.type = "sine";
+            thump.frequency.setValueAtTime(105, now + d);
+            thump.frequency.exponentialRampToValueAtTime(48, now + d + 0.18);
+            lp.type = "lowpass";
+            lp.frequency.setValueAtTime(260, now + d);
+            g.gain.setValueAtTime(0.0005, now + d);
+            g.gain.linearRampToValueAtTime(0.07, now + d + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.0005, now + d + 0.19);
+            thump.connect(lp);
+            lp.connect(g);
+            g.connect(audioCtx.destination);
+            thump.start(now + d);
+            thump.stop(now + d + 0.21);
+          });
+        } else {
+          playFilteredNoise(0.14, "bandpass", 850, 520, 1.8, 0.05, 0);
+          playFilteredNoise(0.14, "bandpass", 900, 540, 1.8, 0.045, 0.22);
+        }
+        if (strokeCycle % 2 === 1) {
+          playMrrpChirrup(k.meow.f0 * 0.9);
+        }
+        const tag = isBongo ? "Soft Thump · Mrrp" : "Gentle Pat-pat · Chirrup";
+        return { sfx: tag, emoji: "🖐️" };
+      }
+
+      if (zone === "belly") {
+        bellyRubCount++;
+        if (bellyRubCount % 3 === 0) {
+          playBearTrapSnapHiss();
+          return { sfx: "Soft Mrow-Hiss-Snap", emoji: "😼" };
+        }
+        playFilteredNoise(0.45, "bandpass", 750, 1450, 1.3, 0.048, 0);
+        playFilteredNoise(0.14, "bandpass", 1900, 2900, 2.0, 0.038, 0.16);
+        playFilteredNoise(0.14, "bandpass", 2000, 3000, 2.0, 0.038, 0.32);
+        return { sfx: "Soft Rustle · Scritch", emoji: "🤍" };
+      }
+
+      if (zone === "chin") {
+        playFilteredNoise(0.14, "bandpass", 2100, 3200, 2.2, 0.042, 0);
+        playFilteredNoise(0.14, "bandpass", 2200, 3300, 2.2, 0.042, 0.18);
+        playChurr(k.meow.f0 * 0.88);
+        return { sfx: "Soft Scratch · Churr", emoji: "😽" };
+      }
+
+      // zone === "ears": Soft Scritch/Flick + slow Flap-flap + gentle Sigh/Huff
+      playFilteredNoise(0.28, "bandpass", 1500, 2500, 1.8, 0.042, 0);
+      if (strokeCycle % 2 === 0) {
+        playFilteredNoise(0.16, "bandpass", 580, 980, 1.4, 0.05, 0.24);
+        playFilteredNoise(0.16, "bandpass", 540, 920, 1.4, 0.045, 0.44);
+      } else {
+        playFilteredNoise(0.55, "bandpass", 720, 360, 1.2, 0.042, 0.24);
+      }
+      const tag = strokeCycle % 2 === 0 ? "Soft Flick · Flap-flap" : "Gentle Flick · Sigh~";
+      return { sfx: tag, emoji: "👂" };
+    }
+
+    function playUniqueMeow(k) {
+      if (!ensureAudio()) return;
+      const m = k.meow;
+      const now = audioCtx.currentTime;
+      const slowDur = Math.max(0.62, m.dur * 1.45);
+      const softBase = m.f0 * 0.88;
+      const softPeak = m.f1 * 0.88;
+      const softEnd = m.f2 * 0.90;
+
+      const osc = audioCtx.createOscillator();
+      const vibOsc = audioCtx.createOscillator();
+      const vibGain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(softBase, now);
+      osc.frequency.exponentialRampToValueAtTime(softPeak, now + slowDur * 0.40);
+      osc.frequency.exponentialRampToValueAtTime(softEnd, now + slowDur);
+
+      vibOsc.type = "sine";
+      vibOsc.frequency.setValueAtTime(Math.max(3, m.vib * 0.65), now);
+      vibGain.gain.setValueAtTime(7, now);
+      vibOsc.connect(vibGain);
+      vibGain.connect(osc.frequency);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1150, now);
+
+      gain.gain.setValueAtTime(0.0004, now);
+      gain.gain.linearRampToValueAtTime(0.065, now + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0006, now + slowDur + 0.05);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      vibOsc.start(now);
+      osc.stop(now + slowDur + 0.06);
+      vibOsc.stop(now + slowDur + 0.06);
+    }
+
+    function playChewSound(chewNum) {
+      if (!ensureAudio()) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const lp = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(185 + chewNum * 14, now);
+      osc.frequency.exponentialRampToValueAtTime(260, now + 0.16);
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(520, now);
+      gain.gain.setValueAtTime(0.0004, now);
+      gain.gain.linearRampToValueAtTime(0.048, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.22);
+      osc.connect(lp);
+      lp.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.24);
+    }
+
+    // ====== 5. Realistic Photo-Inspired Kitten Canvas Renderer ======
+    const canvas = document.getElementById("kittenCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let pointer = { x: 230, y: 170, active: false, lastX: 0, lastY: 0, dist: 0, speed: 1 };
+    let ripples = [];
+    let animTime = 0;
+    let blinkFrames = 0;
+    let earShakeFrames = 0;
+
+    function detectZoneAtCanvasPos(cx, cy, k) {
+      const catX = 230 + k.bodyX;
+      const catY = 186 + k.bodyY;
+      const headY = catY - 20;
+
+      if (cy < headY - 22 && Math.abs(cx - catX) < 78) return "ears";
+      if (cy >= headY + 10 && cy <= headY + 38 && Math.abs(cx - catX) < 34) return "chin";
+      if (cy >= catY + 34 && cy <= catY + 86 && Math.abs(cx - catX) < 48) return "belly";
+      return selectedZone;
+    }
+
+    function drawRoomBackdrop(isNight) {
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const wallGrad = ctx.createLinearGradient(0, 0, 0, h * 0.62);
+      if (isNight) {
+        wallGrad.addColorStop(0, "#1C1B29");
+        wallGrad.addColorStop(1, "#2A273B");
+      } else {
+        wallGrad.addColorStop(0, "#B8A590");
+        wallGrad.addColorStop(0.55, "#D5C6B4");
+        wallGrad.addColorStop(1, "#DFD4C5");
+      }
+      ctx.fillStyle = wallGrad;
+      ctx.fillRect(0, 0, w, h * 0.62);
+
+      ctx.save();
+      ctx.fillStyle = isNight ? "rgba(170, 195, 255, 0.08)" : "rgba(255, 250, 240, 0.35)";
+      ctx.beginPath();
+      ctx.arc(90, 65, 58, 0, Math.PI * 2);
+      ctx.arc(380, 50, 46, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      const rugY = h * 0.56;
+      const rugGrad = ctx.createLinearGradient(0, rugY, 0, h);
+      if (isNight) {
+        rugGrad.addColorStop(0, "#2E2C3D");
+        rugGrad.addColorStop(1, "#211F2D");
+      } else {
+        rugGrad.addColorStop(0, "#CFC8BC");
+        rugGrad.addColorStop(0.5, "#C2BBB0");
+        rugGrad.addColorStop(1, "#B3ACA0");
+      }
+      ctx.fillStyle = rugGrad;
+      ctx.fillRect(0, rugY, w, h - rugY);
+
+      ctx.save();
+      ctx.strokeStyle = isNight ? "rgba(255,255,255,0.03)" : "rgba(95, 115, 125, 0.14)";
+      ctx.lineWidth = 2;
+      for (let ry = rugY + 8; ry < h; ry += 9) {
+        ctx.beginPath();
+        ctx.moveTo(0, ry);
+        ctx.lineTo(w, ry);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawFurFringe(cx, cy, rx, ry, furLen, baseCol, darkCol, lightCol, wave, countMult = 2.6) {
+      if (furLen <= 2) return;
+      const count = Math.floor((rx + ry) * countMult);
+      ctx.save();
+      ctx.lineCap = "round";
+      for (let i = 0; i < count; i++) {
+        const a = (i / count) * Math.PI * 2;
+        const jitter = Math.sin(i * 17.3) * 2.5;
+        const px = cx + Math.cos(a) * (rx + jitter);
+        const py = cy + Math.sin(a) * (ry + jitter);
+
+        const dir = a + Math.sin(a) * 0.22 + wave * 0.07;
+        const len = furLen * (0.68 + 0.42 * Math.abs(Math.sin(i * 9.1)));
+        const ex = px + Math.cos(dir) * len;
+        const ey = py + Math.sin(dir) * len + 1.8;
+
+        ctx.strokeStyle = (i % 5 === 0) ? darkCol : ((i % 2 === 0) ? lightCol : baseCol);
+        ctx.lineWidth = (i % 4 === 0) ? 1.9 : 1.15;
+        ctx.beginPath();
+        ctx.moveTo(px - Math.cos(a) * 3, py - Math.sin(a) * 3);
+        ctx.quadraticCurveTo((px + ex) * 0.5 + 1.2, (py + ey) * 0.5 - 1.2, ex, ey);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawSurfaceFur(cx, cy, rx, ry, color, alpha, density = 120) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = alpha;
+      ctx.lineWidth = 1.05;
+      ctx.lineCap = "round";
+      for (let i = 0; i < density; i++) {
+        const a = (i * 2.39996) % (Math.PI * 2);
+        const r = Math.sqrt((i % 37) / 37);
+        const sx = cx + Math.cos(a) * rx * r * 0.88;
+        const sy = cy + Math.sin(a) * ry * r * 0.88;
+        const out = Math.atan2(sy - (cy - 14), sx - cx);
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx + Math.cos(out) * 7.5, sy + Math.sin(out) * 7.5);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawRealisticKitten(k, t) {
+      const isNight = document.body.classList.contains("night-mode");
+      drawRoomBackdrop(isNight);
+
+      const cx = 230 + k.bodyX;
+      const cy = 186 + k.bodyY;
+      const breath = Math.sin(t * 2.5) * 1.8;
+      const purrVib = pointer.active ? Math.sin(t * 48) * 1.0 : 0;
+      const furWave = pointer.active ? Math.sin(t * 14) : 0;
+      const earFlap = earShakeFrames > 0 ? Math.sin(t * 28) * 0.20 : 0;
+
+      const rightCheekPop = eatState.phase === "chewing"
+        ? Math.pow(Math.abs(Math.sin(eatState.chewTimer * Math.PI)), 0.7)
+        : 0;
+
+      ctx.save();
+      ctx.fillStyle = "rgba(32, 24, 18, 0.28)";
+      ctx.beginPath();
+      ctx.ellipse(cx + 4, 304, 88, 18, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(cx + purrVib, cy);
+
+      const tailDir = (k.poseId % 2 === 0) ? 1 : -1;
+      const tailSway = Math.sin(t * 2.2 + k.day) * 7;
+      ctx.save();
+      ctx.strokeStyle = k.stripe;
+      ctx.lineWidth = Math.max(12, 10 + k.furLen * 0.45);
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(tailDir * 44, 96);
+      ctx.quadraticCurveTo(tailDir * 86, 94 + tailSway, tailDir * 78, 62 + tailSway);
+      ctx.stroke();
+      drawFurFringe(tailDir * 72, 76 + tailSway * 0.5, 16, 16, k.furLen * 0.65, k.base, k.stripe, k.shade, furWave, 2.0);
+      ctx.restore();
+
+      const isLoaf = (k.poseId % 5 === 1);
+      const bodyRx = isLoaf ? 66 : 56;
+      const bodyRy = isLoaf ? 48 : 56;
+
+      drawFurFringe(0, 62, bodyRx, bodyRy + breath * 0.4, k.furLen, k.base, k.stripe, k.shade, furWave);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(0, 62, bodyRx, bodyRy + breath * 0.4, 0, 0, Math.PI * 2);
+      ctx.fillStyle = (k.pattern === "bicolorTabby" || k.pattern === "calico") ? "#FAF8F5" : k.base;
+      ctx.fill();
+      ctx.clip();
+
+      const bodyShade = ctx.createRadialGradient(-16, 46, 10, 0, 65, 72);
+      bodyShade.addColorStop(0, "rgba(255,255,255,0.18)");
+      bodyShade.addColorStop(0.7, "rgba(0,0,0,0.04)");
+      bodyShade.addColorStop(1, "rgba(0,0,0,0.24)");
+      ctx.fillStyle = bodyShade;
+      ctx.fillRect(-80, 0, 160, 140);
+
+      if (k.pattern === "bicolorTabby" || k.pattern === "calico" || k.pattern === "ragdoll") {
+        ctx.fillStyle = k.stripe;
+        ctx.beginPath();
+        ctx.ellipse(44, 54, 28, 34, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+        if (k.pattern === "calico") {
+          ctx.fillStyle = k.shade;
+          ctx.beginPath();
+          ctx.ellipse(-44, 58, 24, 30, 0.25, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (k.pattern === "tabby" || k.pattern === "spotted") {
+        ctx.strokeStyle = k.stripe;
+        ctx.lineWidth = 4.5;
+        ctx.globalAlpha = 0.45;
+        for (let sy = 32; sy <= 82; sy += 16) {
+          ctx.beginPath();
+          ctx.moveTo(-50, sy);
+          ctx.quadraticCurveTo(0, sy + 8, 50, sy);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      drawSurfaceFur(0, 62, bodyRx, bodyRy, k.stripe, 0.16, 110);
+      ctx.restore();
+
+      const pawWhite = (k.pattern === "bicolorTabby" || k.pattern === "tuxedo" || k.pattern === "calico" || k.pattern === "ragdoll") ? "#FAF8F5" : k.base;
+      const pawLift = (k.poseId === 3 || k.poseId === 17) ? -14 : 0;
+
+      [-22, 22].forEach((lx, idx) => {
+        const lift = idx === 0 ? pawLift : 0;
+        const legX = lx + (idx === 0 ? -2 : 2);
+        const legY = 88 + lift;
+
+        ctx.fillStyle = pawWhite;
+        ctx.beginPath();
+        ctx.roundRect(legX - 14, legY - 22, 28, 46, 14);
+        ctx.fill();
+
+        const legGrad = ctx.createLinearGradient(legX - 14, 0, legX + 14, 0);
+        legGrad.addColorStop(0, "rgba(0,0,0,0.08)");
+        legGrad.addColorStop(0.5, "rgba(255,255,255,0.18)");
+        legGrad.addColorStop(1, "rgba(0,0,0,0.14)");
+        ctx.fillStyle = legGrad;
+        ctx.beginPath();
+        ctx.roundRect(legX - 14, legY - 22, 28, 46, 14);
+        ctx.fill();
+
+        drawFurFringe(legX, legY + 20, 15, 10, Math.min(7, k.furLen * 0.4), pawWhite, k.stripe, "#FFFFFF", 0, 1.8);
+        ctx.fillStyle = pawWhite;
+        ctx.beginPath();
+        ctx.ellipse(legX, legY + 21, 15.5, 10.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(75, 58, 48, 0.28)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(legX - 5, legY + 19); ctx.lineTo(legX - 5, legY + 29);
+        ctx.moveTo(legX + 5, legY + 19); ctx.lineTo(legX + 5, legY + 29);
+        ctx.stroke();
+      });
+
+      const headY = -20 + breath * 0.45;
+      const dynamicTilt = k.tilt + (pointer.active ? Math.sin(t * 4) * 0.04 : Math.sin(t * 1.4) * 0.02) + earFlap * 0.35;
+
+      ctx.save();
+      ctx.translate(0, headY);
+      ctx.rotate(dynamicTilt);
+
+      [-1, 1].forEach((side) => {
+        ctx.save();
+        ctx.scale(side, 1);
+        ctx.rotate(earFlap * side);
+
+        const earFill = (k.pattern === "points" || k.pattern === "tuxedo") ? k.stripe : k.base;
+        ctx.fillStyle = earFill;
+        ctx.beginPath();
+        if (k.ear === "folded") {
+          ctx.moveTo(28, -46);
+          ctx.quadraticCurveTo(64, -56, 70, -24);
+          ctx.quadraticCurveTo(50, -20, 32, -28);
+        } else if (k.ear === "round") {
+          ctx.moveTo(24, -46);
+          ctx.quadraticCurveTo(60, -82, 68, -24);
+        } else {
+          const tipY = k.ear === "large" ? -88 : -80;
+          ctx.moveTo(22, -46);
+          ctx.lineTo(62, tipY);
+          ctx.lineTo(70, -22);
+        }
+        ctx.closePath();
+        ctx.fill();
+
+        if (k.ear !== "folded") {
+          ctx.strokeStyle = "rgba(255, 253, 248, 0.85)";
+          ctx.lineWidth = 1.3;
+          const tipY = k.ear === "large" ? -88 : -80;
+          for (let ei = 0; ei <= 10; ei++) {
+            const p = ei / 10;
+            const ex = 22 + (62 - 22) * p;
+            const ey = -46 + (tipY - (-46)) * p;
+            ctx.beginPath();
+            ctx.moveTo(ex, ey);
+            ctx.lineTo(ex - 4 - p * 3, ey - 5);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = "#F4B4B8";
+          ctx.globalAlpha = 0.72;
+          ctx.beginPath();
+          ctx.moveTo(30, -44);
+          ctx.lineTo(56, tipY + 12);
+          ctx.lineTo(62, -28);
+          ctx.closePath();
+          ctx.fill();
+          ctx.globalAlpha = 1;
+
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = 1.5;
+          for (let fi = 0; fi < 7; fi++) {
+            ctx.beginPath();
+            ctx.moveTo(32 + fi * 4, -38);
+            ctx.lineTo(42 + fi * 4, -54);
+            ctx.stroke();
+          }
+        }
+
+        if (k.ear === "tufted") {
+          ctx.strokeStyle = k.stripe;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(62, -80);
+          ctx.lineTo(69, -93);
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+
+      drawFurFringe(0, 0, 68, 56, k.furLen, k.base, k.stripe, "#FFFFFF", furWave, 2.8);
+
+      ctx.fillStyle = k.base;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 67, 55, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (rightCheekPop > 0.02) {
+        const popR = 13 + rightCheekPop * 8.5;
+        const popX = 24 + rightCheekPop * 5.5;
+        const popY = 18 + rightCheekPop * 2.5;
+        ctx.fillStyle = k.base;
+        ctx.beginPath();
+        ctx.ellipse(popX, popY, popR, popR * 0.85, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 67, 55, 0, 0, Math.PI * 2);
+      if (rightCheekPop > 0.02) {
+        const popR = 13 + rightCheekPop * 8.5;
+        const popX = 24 + rightCheekPop * 5.5;
+        const popY = 18 + rightCheekPop * 2.5;
+        ctx.ellipse(popX, popY, popR, popR * 0.85, 0.25, 0, Math.PI * 2);
+      }
+      ctx.clip();
+
+      if (k.pattern === "bicolorTabby" || k.pattern === "tabby") {
+        ctx.strokeStyle = k.stripe;
+        ctx.lineCap = "round";
+        ctx.lineWidth = 5;
+        ctx.globalAlpha = 0.75;
+
+        ctx.beginPath();
+        ctx.moveTo(-22, -24); ctx.lineTo(-14, -44); ctx.lineTo(-4, -28);
+        ctx.moveTo(22, -24);  ctx.lineTo(14, -44);  ctx.lineTo(4, -28);
+        ctx.moveTo(0, -24);   ctx.lineTo(0, -48);
+        ctx.stroke();
+
+        [-1, 1].forEach((s) => {
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.moveTo(s * 34, -18);
+          ctx.quadraticCurveTo(s * 54, -14, s * 66, -2);
+          ctx.moveTo(s * 36, 4);
+          ctx.quadraticCurveTo(s * 54, 10, s * 64, 22);
+          ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+      } else if (k.pattern === "calico" || k.pattern === "tortie") {
+        ctx.fillStyle = k.stripe;
+        ctx.beginPath();
+        ctx.ellipse(-38, -24, 34, 30, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = k.shade;
+        ctx.beginPath();
+        ctx.ellipse(40, -22, 32, 28, -0.2, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (k.pattern === "tuxedo") {
+        ctx.fillStyle = k.base;
+        ctx.fillRect(-70, -60, 140, 120);
+        ctx.fillStyle = "#FAF8F5";
+        ctx.beginPath();
+        ctx.moveTo(0, -6);
+        ctx.lineTo(-34, 42);
+        ctx.lineTo(34, 42);
+        ctx.closePath();
+        ctx.fill();
+      } else if (k.pattern === "points" || k.pattern === "ragdoll") {
+        ctx.fillStyle = k.stripe;
+        ctx.globalAlpha = 0.84;
+        ctx.beginPath();
+        ctx.ellipse(0, 8, 32, 23, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      } else if (k.pattern === "spotted") {
+        ctx.fillStyle = k.stripe;
+        ctx.globalAlpha = 0.65;
+        [[-22,-28],[0,-34],[22,-28],[-44,-8],[44,-8],[-48,12],[48,12]].forEach(([sx, sy]) => {
+          ctx.beginPath();
+          ctx.arc(sx, sy, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+      } else if (k.pattern === "wrinkle") {
+        ctx.strokeStyle = k.stripe;
+        ctx.lineWidth = 2;
+        ctx.globalAlpha = 0.45;
+        [-14, -22, -30].forEach((wy) => {
+          ctx.beginPath();
+          ctx.arc(0, wy, 20, 0.2, Math.PI - 0.2);
+          ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+      }
+
+      if (k.pattern === "bicolorTabby" || k.pattern === "tabby" || k.pattern === "calico") {
+        const muzGrad = ctx.createRadialGradient(0, 14, 4, 0, 16, 36);
+        muzGrad.addColorStop(0, "rgba(255, 253, 250, 0.96)");
+        muzGrad.addColorStop(0.75, "rgba(255, 253, 250, 0.78)");
+        muzGrad.addColorStop(1, "rgba(255, 253, 250, 0)");
+        ctx.fillStyle = muzGrad;
+        ctx.beginPath();
+        ctx.ellipse(0, 15, 36, 26, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const headShade = ctx.createRadialGradient(-18, -18, 12, 0, 0, 72);
+      headShade.addColorStop(0, "rgba(255,255,255,0.16)");
+      headShade.addColorStop(0.72, "rgba(0,0,0,0)");
+      headShade.addColorStop(1, "rgba(0,0,0,0.22)");
+      ctx.fillStyle = headShade;
+      ctx.fillRect(-75, -65, 150, 130);
+
+      if (k.furLen > 3) {
+        drawSurfaceFur(0, -4, 65, 52, k.stripe, 0.22, 135);
+        drawSurfaceFur(0, 15, 38, 25, "#FFFFFF", 0.34, 80);
+      }
+
+      if (rightCheekPop > 0.05) {
+        ctx.fillStyle = "rgba(195, 115, 75, 0.34)";
+        ctx.beginPath();
+        ctx.ellipse(18 + rightCheekPop * 6, 21 + rightCheekPop * 2, 7 + rightCheekPop * 4, 5.5 + rightCheekPop * 3, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      const happySquint = pointer.active || blinkFrames > 0;
+      const baseEyeR = 13.2 * k.eyeSize;
+
+      if (happySquint) {
+        ctx.strokeStyle = "#261C17";
+        ctx.lineWidth = 3.4;
+        ctx.lineCap = "round";
+        [-24, 24].forEach((ex) => {
+          ctx.beginPath();
+          ctx.arc(ex, -1, baseEyeR * 0.9, Math.PI * 1.12, Math.PI * 1.88);
+          ctx.stroke();
+        });
+      } else {
+        [-24, 24].forEach((ex, idx) => {
+          const irisCol = idx === 0 ? k.eyeColor : k.eye2;
+          const ry = k.eyeStyle.includes("Almond") || k.eyeStyle.includes("Slant") ? baseEyeR * 0.84 : baseEyeR;
+
+          ctx.fillStyle = "#181310";
+          ctx.beginPath();
+          ctx.ellipse(ex, -1, baseEyeR + 1.5, ry + 1.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          const irisGrad = ctx.createRadialGradient(ex, -1, 2, ex, -1, baseEyeR);
+          irisGrad.addColorStop(0, irisCol);
+          irisGrad.addColorStop(0.72, irisCol);
+          irisGrad.addColorStop(1, "#12100E");
+          ctx.fillStyle = irisGrad;
+          ctx.beginPath();
+          ctx.ellipse(ex, -1, baseEyeR, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          const dilate = (eatState.phase === "flying" || eatState.phase === "taking") ? 1.18 : 1.0;
+          ctx.fillStyle = "#0D0B0A";
+          ctx.beginPath();
+          if (k.pupil === "slit") {
+            ctx.ellipse(ex, -1, baseEyeR * 0.28 * dilate, ry * 0.78, 0, 0, Math.PI * 2);
+          } else if (k.pupil === "oval") {
+            ctx.ellipse(ex, -1, baseEyeR * 0.48 * dilate, ry * 0.72, 0, 0, Math.PI * 2);
+          } else {
+            ctx.arc(ex, -1, baseEyeR * 0.62 * dilate, 0, Math.PI * 2);
+          }
+          ctx.fill();
+
+          ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+          ctx.beginPath();
+          ctx.ellipse(ex - baseEyeR * 0.34, -1 - ry * 0.34, baseEyeR * 0.28, ry * 0.20, -0.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+          ctx.beginPath();
+          ctx.arc(ex + baseEyeR * 0.30, -1 + ry * 0.32, baseEyeR * 0.12, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      ctx.fillStyle = k.nose;
+      ctx.beginPath();
+      ctx.moveTo(-6.5, 12);
+      ctx.quadraticCurveTo(0, 10.5, 6.5, 12);
+      ctx.quadraticCurveTo(5.5, 18.5, 0, 19.5);
+      ctx.quadraticCurveTo(-5.5, 18.5, -6.5, 12);
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(85, 35, 40, 0.55)";
+      ctx.beginPath();
+      ctx.ellipse(-3, 15.5, 1.5, 1.0, -0.3, 0, Math.PI * 2);
+      ctx.ellipse(3, 15.5, 1.5, 1.0, 0.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      let jawOpen = 0;
+      if (eatState.phase === "taking") {
+        jawOpen = Math.sin(eatState.takeTimer * Math.PI) * 15;
+      }
+
+      if (jawOpen > 1.5) {
+        ctx.fillStyle = "#752530";
+        ctx.beginPath();
+        ctx.ellipse(0, 22 + jawOpen * 0.42, 10.5, jawOpen, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#F48FB1";
+        ctx.beginPath();
+        ctx.ellipse(0, 24 + jawOpen * 0.52, 7.2, jawOpen * 0.52, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const rightMouthPopY = -rightCheekPop * 5.5;
+      const rightMouthPopX = rightCheekPop * 3.5;
+
+      ctx.strokeStyle = "#4A342D";
+      ctx.lineWidth = 1.8;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(0, 19.5);
+      ctx.lineTo(0, 22);
+      ctx.moveTo(-11, 22.5);
+      ctx.quadraticCurveTo(-5.5, 25.5, 0, 22);
+      ctx.quadraticCurveTo(5.5 + rightMouthPopX * 0.5, 25.5 + rightMouthPopY * 0.7, 11 + rightMouthPopX, 22.5 + rightMouthPopY);
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(255, 253, 250, 0.85)";
+      ctx.lineWidth = 1.25;
+      [-1, 1].forEach((side) => {
+        ctx.beginPath();
+        ctx.moveTo(side * 20, 16);
+        ctx.quadraticCurveTo(side * 52, 10, side * 78, 16);
+        ctx.moveTo(side * 21, 20);
+        ctx.quadraticCurveTo(side * 54, 18, side * 80, 27);
+        ctx.moveTo(side * 19, 24);
+        ctx.quadraticCurveTo(side * 48, 26, side * 72, 38);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(side * 18, -22);
+        ctx.quadraticCurveTo(side * 34, -46, side * 48, -56);
+        ctx.stroke();
+      });
+
+      ctx.restore();
+      ctx.restore();
+
+      if (eatState.phase === "flying") {
+        const startX = 230;
+        const startY = 315;
+        const mouthX = cx;
+        const mouthY = cy + 4;
+        const p = eatState.progress;
+        const fx = startX + (mouthX - startX) * p;
+        const fy = startY + (mouthY - startY) * p - Math.sin(p * Math.PI) * 32;
+        const fScale = 1 - p * 0.45;
+
+        ctx.save();
+        ctx.translate(fx, fy);
+        ctx.scale(fScale, fScale);
+        ctx.font = "34px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(eatState.emoji, 0, 0);
+        ctx.restore();
+      }
+
+      ripples.forEach((r) => {
+        ctx.save();
+        ctx.strokeStyle = `rgba(255, 255, 255, ${r.alpha})`;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      if (pointer.active) {
+        drawPettingHand(pointer.x, pointer.y);
+      }
+    }
+
+    function drawPettingHand(x, y) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(-0.3);
+      ctx.fillStyle = "rgba(38, 24, 16, 0.18)";
+      ctx.beginPath();
+      ctx.ellipse(5, 10, 22, 15, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#F4C9AD";
+      ctx.strokeStyle = "#D4A181";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 16, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      [-8, -2.5, 3, 8.5].forEach((fy, idx) => {
+        const len = idx === 1 || idx === 2 ? 20 : 16;
+        ctx.beginPath();
+        ctx.roundRect(-len - 3, fy - 2.2, len, 4.8, 2.5);
+        ctx.fill();
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    // ====== 6. Main Animation Loop (Slowed eating & chewing increments) ======
+    function loop() {
+      animTime += 0.028;
+      if (blinkFrames > 0) blinkFrames--;
+      else if (Math.random() < 0.008) blinkFrames = 9;
+
+      if (earShakeFrames > 0) earShakeFrames--;
+
+      if (eatState.phase === "flying") {
+        eatState.progress += 0.028;
+        if (eatState.progress >= 1) {
+          eatState.phase = "taking";
+          eatState.takeTimer = 0;
+          updateHudBadges();
+        }
+      } else if (eatState.phase === "taking") {
+        eatState.takeTimer += 0.038;
+        if (eatState.takeTimer >= 1) {
+          eatState.phase = "chewing";
+          eatState.chewCount = 1;
+          eatState.chewTimer = 0;
+          playChewSound(1);
+          updateHudBadges();
+        }
+      } else if (eatState.phase === "chewing") {
+        eatState.chewTimer += 0.032;
+        if (eatState.chewTimer >= 1) {
+          eatState.chewTimer = 0;
+          if (eatState.chewCount < 5) {
+            eatState.chewCount++;
+            playChewSound(eatState.chewCount);
+            updateHudBadges();
+          } else {
+            eatState.phase = "idle";
+            onFinishedFiveChews();
+          }
+        }
+      }
+
+      ripples = ripples.filter((r) => {
+        r.radius += 1.2;
+        r.alpha -= 0.03;
+        return r.alpha > 0;
+      });
+
+      const k = KITTIES[currentDay - 1];
+      drawRealisticKitten(k, animTime);
+      requestAnimationFrame(loop);
+    }
+
+    // ====== 7. Patting Before & After Feeding With Zone SFX ======
+    const stageCard = document.getElementById("stageCard");
+
+    function getCanvasCoords(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((clientX - rect.left) / rect.width) * canvas.width,
+        y: ((clientY - rect.top) / rect.height) * canvas.height
+      };
+    }
+
+    function spawnFloat(emoji, clientX, clientY) {
+      const el = document.createElement("div");
+      el.className = "float-particle";
+      el.textContent = emoji;
+      el.style.left = clientX + "px";
+      el.style.top = clientY + "px";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 950);
+    }
+
+    function registerInteraction(clientX, clientY, cx, cy, speedFactor = 1) {
+      const k = KITTIES[currentDay - 1];
+      const st = getDayState(currentDay);
+      const activeZone = detectZoneAtCanvasPos(cx, cy, k);
+      const res = playZoneSound(activeZone, k, speedFactor);
+      if (!res) return;
+
+      if (activeZone === "ears") {
+        earShakeFrames = 22;
+      }
+
+      ripples.push({ x: cx, y: cy, radius: 8, alpha: 0.8 });
+      spawnFloat(res.emoji, clientX, clientY - 16);
+
+      if (st.completed) {
+        document.getElementById("speechBubble").textContent =
+          `${res.sfx} ~ All 3 meals & pats complete today!`;
+        updateUI();
+        return;
+      }
+
+      if (st.beforePats < 3) {
+        st.beforePats++;
+        if (st.beforePats === 3) {
+          playUniqueMeow(k);
+          document.getElementById("speechBubble").textContent =
+            `${res.sfx}! Ready for Meal ${st.mealsDone + 1}—feed 3 yummy bites!`;
+        } else {
+          document.getElementById("speechBubble").textContent =
+            `${res.sfx} (${st.beforePats}/3 before Meal ${st.mealsDone + 1})`;
+        }
+      } else if (st.bitesFed >= 3 && st.afterPats < 3) {
+        st.afterPats++;
+        if (st.afterPats === 3) {
+          st.mealsDone++;
+          playUniqueMeow(k);
+          if (st.mealsDone >= 3) {
+            st.completed = true;
+            document.getElementById("speechBubble").textContent =
+              `${res.sfx}! All 3 meals & pats finished! Day ${currentDay} complete!`;
+          } else {
+            st.beforePats = 0;
+            st.bitesFed = 0;
+            st.afterPats = 0;
+            document.getElementById("speechBubble").textContent =
+              `${res.sfx}! Meal ${st.mealsDone} done—pat me before Meal ${st.mealsDone + 1}~`;
+          }
+        } else {
+          document.getElementById("speechBubble").textContent =
+            `${res.sfx} (${st.afterPats}/3 after-meal pats)`;
+        }
+      }
+
+      saveState();
+      updateUI();
+    }
+
+    const onDown = (x, y) => {
+      const pt = getCanvasCoords(x, y);
+      pointer.active = true;
+      pointer.x = pt.x; pointer.y = pt.y;
+      pointer.lastX = pt.x; pointer.lastY = pt.y;
+      pointer.dist = 0;
+      registerInteraction(x, y, pt.x, pt.y, 0.8);
+    };
+
+    const onMove = (x, y) => {
+      if (!pointer.active) return;
+      const pt = getCanvasCoords(x, y);
+      const d = Math.hypot(pt.x - pointer.lastX, pt.y - pointer.lastY);
+      pointer.dist += d;
+      pointer.speed = Math.min(2.0, Math.max(0.6, d / 14));
+      pointer.x = pt.x; pointer.y = pt.y;
+      pointer.lastX = pt.x; pointer.lastY = pt.y;
+      if (pointer.dist >= 64) {
+        pointer.dist = 0;
+        registerInteraction(x, y, pt.x, pt.y, pointer.speed);
+      }
+    };
+
+    const onUp = () => { pointer.active = false; };
+
+    stageCard.addEventListener("touchstart", (e) => onDown(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    stageCard.addEventListener("touchmove", (e) => onMove(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    stageCard.addEventListener("touchend", onUp);
+    stageCard.addEventListener("mousedown", (e) => onDown(e.clientX, e.clientY));
+    window.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
+    window.addEventListener("mouseup", onUp);
+
+    const zoneHints = {
+      fur: "Soft Shhh/Swish · Whoosh · Slow Purrrrr",
+      pat: "Gentle Pat-pat · Soft Thump · Mrrp",
+      belly: "Soft Rustle · Scritch · Gentle Mrow/Hiss",
+      chin: "Soft Scratch · Slow Churr",
+      ears: "Soft Flick · Flap-flap · Gentle Sigh"
+    };
+
+    document.querySelectorAll(".zone-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedZone = btn.dataset.zone;
+        document.querySelectorAll(".zone-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.getElementById("zoneSfxHint").textContent = zoneHints[selectedZone];
+        const k = KITTIES[currentDay - 1];
+        const res = playZoneSound(selectedZone, k, 1.0);
+        if (res) {
+          document.getElementById("speechBubble").textContent = `${res.sfx} (${btn.textContent.trim()})`;
+        }
+      });
+    });
+
+    document.getElementById("meowBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const k = KITTIES[currentDay - 1];
+      playUniqueMeow(k);
+      spawnFloat("🎵", e.clientX, e.clientY - 14);
+      document.getElementById("speechBubble").textContent =
+        `Soft mew~ (${k.name}'s gentle voice)`;
+    });
+
+    // ====== 8. Feeding Logic (3 Bites per Meal, 5 Chews per Bite, 3 Meals/Day) ======
+    document.querySelectorAll(".treat-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const k = KITTIES[currentDay - 1];
+        const st = getDayState(currentDay);
+
+        if (st.completed) {
+          document.getElementById("speechBubble").textContent =
+            "My tummy is full from all 3 meals today! Swipe to pat me~";
+          return;
+        }
+
+        if (eatState.phase !== "idle") {
+          document.getElementById("speechBubble").textContent =
+            `Slowly chewing bite ${st.bitesFed + 1} (${eatState.chewCount}/5 chews)...`;
+          return;
+        }
+
+        if (st.beforePats < 3) {
+          playUniqueMeow(k);
+          document.getElementById("speechBubble").textContent =
+            `Mew~ Pat my fur ${3 - st.beforePats} more time(s) before feeding!`;
+          spawnFloat("👋", e.clientX, e.clientY - 14);
+          return;
+        }
+
+        if (st.bitesFed >= 3) {
+          playUniqueMeow(k);
+          document.getElementById("speechBubble").textContent =
+            `That's all 3 bites for Meal ${st.mealsDone + 1}! Now pat my fur ${3 - st.afterPats} time(s)~`;
+          return;
+        }
+
+        eatState.phase = "flying";
+        eatState.emoji = btn.dataset.emoji;
+        eatState.name = btn.dataset.name;
+        eatState.progress = 0;
+        eatState.takeTimer = 0;
+        eatState.chewCount = 0;
+        eatState.chewTimer = 0;
+
+        document.getElementById("speechBubble").textContent =
+          `Aaaah~ Opening once for ${eatState.name} (Bite ${st.bitesFed + 1}/3)...`;
+        updateHudBadges();
+        updateUI();
+      });
+    });
+
+    function onFinishedFiveChews() {
+      const k = KITTIES[currentDay - 1];
+      const st = getDayState(currentDay);
+      st.bitesFed++;
+      playUniqueMeow(k);
+
+      if (st.bitesFed < 3) {
+        document.getElementById("speechBubble").textContent =
+          `All done chewing~ Ready for Bite ${st.bitesFed + 1} of 3.`;
+      } else {
+        document.getElementById("speechBubble").textContent =
+          `Yum~ All 3 bites eaten! Swipe to pat my fur 3 times after eating~`;
+      }
+
+      saveState();
+      updateHudBadges();
+      updateUI();
+    }
+
+    function updateHudBadges() {
+      const badge = document.getElementById("chewBadge");
+      if (eatState.phase === "flying") {
+        badge.textContent = "Incoming Bite 🍽️";
+      } else if (eatState.phase === "taking") {
+        badge.textContent = "Mouth Open 😮";
+      } else if (eatState.phase === "chewing") {
+        badge.textContent = `Chewing: ${eatState.chewCount} / 5`;
+      } else {
+        const st = getDayState(currentDay);
+        if (st.completed) badge.textContent = "3/3 Meals Done ✨";
+        else if (st.beforePats < 3) badge.textContent = `Pat ${st.beforePats}/3`;
+        else if (st.bitesFed < 3) badge.textContent = `Bite ${st.bitesFed}/3`;
+        else badge.textContent = `After-Pat ${st.afterPats}/3`;
+      }
+    }
+
+    // ====== 9. 30-Day Calendar Mini Portraits ======
+    function createMiniSvg(k) {
+      const deg = Math.round((k.tilt * 180) / Math.PI);
+      const earSvg = k.ear === "folded"
+        ? `<path d="M9 15 Q14 9 18 15" fill="${k.base}"/><path d="M31 15 Q26 9 22 15" fill="${k.base}"/>`
+        : `<polygon points="8,18 10,4 18,12" fill="${k.base}"/><polygon points="32,18 30,4 22,12" fill="${k.base}"/>`;
+
+      const patchSvg = (k.pattern === "calico" || k.pattern === "bicolorTabby" || k.pattern === "tortie")
+        ? `<circle cx="14" cy="17" r="5.5" fill="${k.stripe}"/><circle cx="26" cy="18" r="5" fill="${k.shade}"/>`
+        : (k.pattern === "points" || k.pattern === "ragdoll"
+          ? `<ellipse cx="20" cy="21" rx="7" ry="5" fill="${k.stripe}"/>`
+          : "");
+
+      const r1 = (2.1 * k.eyeSize).toFixed(1);
+      return `
+        <svg class="mini-avatar" viewBox="0 0 40 36">
+          <g transform="rotate(${deg} 20 20)">
+            ${earSvg}
+            <ellipse cx="20" cy="20" rx="13.5" ry="11.5" fill="${k.base}" stroke="#D8CEC2" stroke-width="1"/>
+            ${patchSvg}
+            <circle cx="15" cy="19" r="${r1}" fill="${k.eyeColor}"/>
+            <circle cx="25" cy="19" r="${r1}" fill="${k.eye2}"/>
+            <circle cx="14.3" cy="18.2" r="0.8" fill="#FFFFFF"/>
+            <circle cx="24.3" cy="18.2" r="0.8" fill="#FFFFFF"/>
+            <polygon points="18.5,22 21.5,22 20,24" fill="${k.nose}"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("kittyGrid");
+      grid.innerHTML = "";
+      KITTIES.forEach((k) => {
+        const st = getDayState(k.day);
+        const cell = document.createElement("div");
+        cell.className = "day-cell" +
+          (k.day === currentDay ? " selected" : "") +
+          (st.completed ? " completed" : "");
+        cell.innerHTML = `
+          ${st.completed ? '<span class="check-badge">✓</span>' : ""}
+          <div class="day-num">Day ${k.day}</div>
+          ${createMiniSvg(k)}
+          <div class="day-breed">${k.name}</div>
+        `;
+        cell.addEventListener("click", () => {
+          if (eatState.phase !== "idle") return;
+          currentDay = k.day;
+          bellyRubCount = 0;
+          playUniqueMeow(k);
+          const nextSt = getDayState(currentDay);
+          if (nextSt.completed) {
+            document.getElementById("speechBubble").textContent =
+              `Purrrr~ ${k.name} enjoyed all 3 meals today! Swipe to pat anytime~`;
+          } else {
+            document.getElementById("speechBubble").textContent =
+              `Mew~ I'm ${k.name} (${k.colorName}). Swipe my fur before Meal ${nextSt.mealsDone + 1}!`;
+          }
+          updateHudBadges();
+          updateUI();
+        });
+        grid.appendChild(cell);
+      });
+    }
+
+    // ====== 10. UI Refresh ======
+    function updateUI() {
+      const k = KITTIES[currentDay - 1];
+      const st = getDayState(currentDay);
+
+      const completedDays = Object.values(progressMap).filter((d) => d.completed).length;
+      document.getElementById("streakText").textContent =
+        `Day ${currentDay} of 30 · ${completedDays}/30 Kittens Completed`;
+
+      document.getElementById("kittyTitle").textContent =
+        `Day ${k.day}: ${k.name} · ${k.colorName}`;
+
+      document.getElementById("traitChips").innerHTML = `
+        <span class="chip">Fur: ${k.furName}</span>
+        <span class="chip">Pose: ${k.pose}</span>
+        <span class="chip">Eyes: ${k.eyeStyle} (${Math.round(k.eyeSize * 100)}%)</span>
+        <span class="chip">Voice: ${k.meow.f0}Hz Soft Meow</span>
+      `;
+
+      [1, 2, 3].forEach((m) => {
+        const pill = document.getElementById("mealPill" + m);
+        pill.className = "meal-pill" +
+          (st.mealsDone >= m ? " done" : (!st.completed && st.mealsDone + 1 === m ? " active" : ""));
+      });
+
+      const activeMealNum = Math.min(3, st.mealsDone + 1);
+      document.getElementById("mealHeaderLabel").textContent =
+        st.completed ? "All 3 Meals Finished Today!" : `Meal ${activeMealNum} of 3 · Bites Fed:`;
+
+      [1, 2, 3].forEach((b) => {
+        const dot = document.getElementById("biteDot" + b);
+        const isEaten = st.completed || st.bitesFed >= b;
+        dot.className = "bite-dot" + (isEaten ? " eaten" : "");
+      });
+
+      const beforeDone = st.completed || st.beforePats >= 3;
+      const feedDone = st.completed || st.bitesFed >= 3;
+      const afterDone = st.completed || st.afterPats >= 3;
+
+      const s1 = document.getElementById("stepBefore");
+      s1.className = "step-item " + (beforeDone ? "done" : "active");
+      document.getElementById("iconBefore").textContent = beforeDone ? "✅" : "⭕";
+      document.getElementById("textBefore").textContent =
+        `1. Pat Fur Before Meal (${st.completed ? 3 : st.beforePats} / 3 strokes)`;
+
+      const s2 = document.getElementById("stepFeed");
+      s2.className = "step-item " + (feedDone ? "done" : (beforeDone ? "active" : ""));
+      document.getElementById("iconFeed").textContent = feedDone ? "✅" : "⭕";
+      document.getElementById("textFeed").textContent =
+        `2. Feed 3 Bites (${st.completed ? 3 : st.bitesFed} / 3 bites · Chews 5x each)`;
+
+      const s3 = document.getElementById("stepAfter");
+      s3.className = "step-item " + (afterDone ? "done" : (feedDone ? "active" : ""));
+      document.getElementById("iconAfter").textContent = afterDone ? "✅" : "⭕";
+      document.getElementById("textAfter").textContent =
+        `3. Pat Fur After Meal (${st.completed ? 3 : st.afterPats} / 3 strokes)`;
+
+      document.getElementById("dailyMealsText").textContent =
+        `Today's Meals: ${st.mealsDone} / 3 Complete`;
+
+      const canFeedNow = !st.completed && beforeDone && !feedDone && eatState.phase === "idle";
+      document.querySelectorAll(".treat-btn").forEach((btn) => {
+        btn.classList.toggle("ready", canFeedNow);
+        btn.classList.toggle("locked", !canFeedNow);
+      });
+
+      if (st.completed) {
+        document.getElementById("moodText").textContent = "Mood: Purring & Full (3/3 Meals Done) 💤";
+        document.getElementById("stageBanner").textContent =
+          `✨ Day ${currentDay} Complete! Pick another kitten below or keep patting ${k.name}.`;
+        document.getElementById("helperNote").textContent =
+          "All 3 daily meals and pre/post-meal pats are complete!";
+      } else if (eatState.phase !== "idle") {
+        document.getElementById("moodText").textContent = `Mood: Slowly chewing (${eatState.chewCount}/5) 😋`;
+        document.getElementById("stageBanner").textContent =
+          `😋 ${k.name} is slowly chewing ${eatState.name} (${eatState.chewCount}/5 times)...`;
+        document.getElementById("helperNote").textContent =
+          "Wait until all 5 slow chews finish before feeding the next bite!";
+      } else if (feedDone) {
+        document.getElementById("moodText").textContent = "Mood: Full Tummy, Wants Post-Meal Pats 🧡";
+        document.getElementById("stageBanner").textContent =
+          `👋 Pat After Meal ${activeMealNum}: Swipe ${3 - st.afterPats} more time(s)!`;
+        document.getElementById("helperNote").textContent =
+          `All 3 bites eaten! Swipe across ${k.name}'s fur 3 times to finish Meal ${activeMealNum}.`;
+      } else if (beforeDone) {
+        document.getElementById("moodText").textContent = `Mood: Hungry for Bite ${st.bitesFed + 1} of 3 🥣`;
+        document.getElementById("stageBanner").textContent =
+          `🥣 Tap a treat below to feed Bite ${st.bitesFed + 1} of 3!`;
+        document.getElementById("helperNote").textContent =
+          `Tap any treat to watch ${k.name} open once, close to chew slowly 5x, and pop the right cheek!`;
+      } else {
+        document.getElementById("moodText").textContent = "Mood: Curious & Waiting for Pats 🐾";
+        document.getElementById("stageBanner").textContent =
+          `👋 Pat Before Meal ${activeMealNum}: Swipe ${3 - st.beforePats} more time(s)!`;
+        document.getElementById("helperNote").textContent =
+          "Swipe across the kitten's fur 3 times before feeding!";
+      }
+
+      updateHudBadges();
+      renderGrid();
+    }
+
+    // ====== 11. Night Mode & Sound Toggles ======
+    document.getElementById("nightBtn").addEventListener("click", (e) => {
+      document.body.classList.toggle("night-mode");
+      e.currentTarget.textContent = document.body.classList.contains("night-mode") ? "☀️" : "🌙";
+    });
+
+    document.getElementById("soundBtn").addEventListener("click", (e) => {
+      soundOn = !soundOn;
+      e.currentTarget.textContent = soundOn ? "🔊" : "🔇";
+    });
+
+    updateUI();
+    loop();
+  </script>
+</body>
+</html>
