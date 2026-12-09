@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Feed & Pat: 30 Realistic Kittens</title>
+  <style>
+    :root {
+      --bg: #F5EFE7;
+      --card: #FFFFFF;
+      --text: #352922;
+      --sub: #7C6E63;
+      --accent: #E27852;
+      --accent-soft: #FCECE5;
+      --border: #E6DDD3;
+      --green: #3C9962;
+      --shadow: 0 8px 24px rgba(53, 41, 34, 0.08);
+    }
+
+    body.night-mode {
+      --bg: #171620;
+      --card: #22202E;
+      --text: #F5EFE6;
+      --sub: #A79EB5;
+      --accent: #F29368;
+      --accent-soft: #363046;
+      --border: #373347;
+      --green: #61C086;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      padding: 12px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .subtitle {
+      font-size: 11.5px;
+      color: var(--sub);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    /* Routine & Specs Card */
+    .routine-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 11px 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .kitty-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .kitty-title {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .meal-pills {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .meal-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--sub);
+    }
+
+    .meal-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .meal-pill.done {
+      background: #E4F5EC;
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .trait-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--sub);
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      margin-bottom: 7px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--sub);
+      font-weight: 500;
+    }
+
+    .step-item.active {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .step-item.done {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .status-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 11px;
+      color: var(--sub);
+      font-weight: 600;
+    }
+
+    /* Realistic Kitten Room Stage */
+    .stage-card {
+      position: relative;
+      width: 100%;
+      height: 345px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      touch-action: none;
+      background: #D7CBB8;
+    }
+
+    #kittenCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hud-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .speech-bubble {
+      background: rgba(255, 253, 249, 0.93);
+      color: #352922;
+      padding: 7px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      max-width: 72%;
+      line-height: 1.3;
+    }
+
+    .hud-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+
+    .chew-badge {
+      background: rgba(45, 34, 27, 0.85);
+      color: #FFFDF9;
+      padding: 5px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .meow-test-btn {
+      pointer-events: auto;
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid rgba(53, 41, 34, 0.15);
+      color: #352922;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
